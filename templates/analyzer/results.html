@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Results - {{ analysis.company_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Header -->
+    <div class="col-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-chart-line me-2 text-primary"></i>
+                    Analysis Results
+                </h2>
+                <p class="text-muted mb-0">{{ analysis.company_name }} - {{ analysis.created_at|date:"M d, Y" }}</p>
+            </div>
+            <div>
+                <a href="{% url 'analyzer:home' %}" class="btn btn-outline-primary me-2">
+                    <i class="fas fa-plus me-1"></i>New Analysis
+                </a>
+                <a href="{% url 'analyzer:history' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-history me-1"></i>View History
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Risk Score Card -->
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 border-0 shadow">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <div class="risk-circle mx-auto mb-3" style="width: 120px; height: 120px; border-radius: 50%; background: conic-gradient({{ analysis.get_risk_color }} {{ analysis.risk_percentage }}%, #e9ecef {{ analysis.risk_percentage }}%); display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 90px; height: 90px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                            <h2 class="mb-0" style="color: {{ analysis.get_risk_color }};">{{ analysis.risk_percentage }}%</h2>
+                            <small class="text-muted">Risk</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 class="mb-2" style="color: {{ analysis.get_risk_color }};">
+                    {{ analysis.get_risk_level_display }}
+                </h4>
+                
+                <p class="text-muted mb-3">
+                    {% if prediction_result.risk_description %}
+                        {{ prediction_result.risk_description }}
+                    {% else %}
+                        Risk assessment based on your startup metrics
+                    {% endif %}
+                </p>
+                
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h5 class="text-success mb-1">{{ analysis.success_percentage }}%</h5>
+                        <small class="text-muted">Success Probability</small>
+                    </div>
+                    <div class="col-6">
+                        <h5 class="text-primary mb-1">{{ analysis.funding_display }}</h5>
+                        <small class="text-muted">Total Funding</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Key Metrics -->
+    <div class="col-lg-8 mb-4">
+        <div class="card h-100 border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Key Metrics Overview
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                            <div>
+                                <h6 class="mb-1">Industry</h6>
+                                <span class="text-muted">{{ analysis.get_industry_type_display }}</span>
+                            </div>
+                            <i class="fas fa-industry fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                            <div>
+                                <h6 class="mb-1">Product Stage</h6>
+                                <span class="text-muted">{{ analysis.get_product_stage_display }}</span>
+                            </div>
+                            <i class="fas fa-cogs fa-2x text-success"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                            <div>
+                                <h6 class="mb-1">Team Size</h6>
+                                <span class="text-muted">{{ analysis.team_size }} members</span>
+                            </div>
+                            <i class="fas fa-users fa-2x text-info"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                            <div>
+                                <h6 class="mb-1">Market Size</h6>
+                                <span class="text-muted">{{ analysis.market_size_display }}</span>
+                            </div>
+                            <i class="fas fa-globe fa-2x text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if analysis.monthly_revenue > 0 %}
+                <div class="row mt-3">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-success bg-opacity-10 rounded">
+                            <div>
+                                <h6 class="mb-1 text-success">Monthly Revenue</h6>
+                                <span class="text-success fw-bold">₹{{ analysis.monthly_revenue|floatformat:0 }}</span>
+                            </div>
+                            <i class="fas fa-dollar-sign fa-2x text-success"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-info bg-opacity-10 rounded">
+                            <div>
+                                <h6 class="mb-1 text-info">Customers</h6>
+                                <span class="text-info fw-bold">{{ analysis.customer_count }}</span>
+                            </div>
+                            <i class="fas fa-user-friends fa-2x text-info"></i>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recommendations Section -->
+{% if prediction_result.recommendations %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    Recommendations
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for recommendation in prediction_result.recommendations %}
+                    <div class="col-md-6 mb-3">
+                        <div class="alert alert-{% if recommendation.priority == 'high' %}warning{% elif recommendation.priority == 'medium' %}info{% else %}light{% endif %} border-start border-4 border-{% if recommendation.priority == 'high' %}warning{% elif recommendation.priority == 'medium' %}info{% else %}secondary{% endif %}">
+                            <div class="d-flex align-items-start">
+                                <div class="me-3">
+                                    {% if recommendation.category == 'funding' %}
+                                        <i class="fas fa-dollar-sign fa-lg text-{% if recommendation.priority == 'high' %}warning{% elif recommendation.priority == 'medium' %}info{% else %}secondary{% endif %}"></i>
+                                    {% elif recommendation.category == 'team' %}
+                                        <i class="fas fa-users fa-lg text-{% if recommendation.priority == 'high' %}warning{% elif recommendation.priority == 'medium' %}info{% else %}secondary{% endif %}"></i>
+                                    {% elif recommendation.category == 'revenue' %}
+                                        <i class="fas fa-chart-line fa-lg text-{% if recommendation.priority == 'high' %}warning{% elif recommendation.priority == 'medium' %}info{% else %}secondary{% endif %}"></i>
+                                    {% else %}
+                                        <i class="fas fa-exclamation-triangle fa-lg text-{% if recommendation.priority == 'high' %}warning{% elif recommendation.priority == 'medium' %}info{% else %}secondary{% endif %}"></i>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">{{ recommendation.category|title }} 
+                                        <span class="badge bg-{% if recommendation.priority == 'high' %}warning{% elif recommendation.priority == 'medium' %}info{% else %}secondary{% endif %} ms-2">{{ recommendation.priority|title }}</span>
+                                    </h6>
+                                    <p class="mb-2">{{ recommendation.message }}</p>
+                                    <small class="text-muted">
+                                        <strong>Action:</strong> {{ recommendation.action }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Risk Factors Section -->
+{% if prediction_result.risk_factors %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Risk Factors Analysis
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for factor in prediction_result.risk_factors %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-{% if factor.level == 'high' %}danger{% elif factor.level == 'medium' %}warning{% else %}info{% endif %} h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-2">
+                                    {% if factor.level == 'high' %}
+                                        <i class="fas fa-exclamation-circle fa-2x text-danger"></i>
+                                    {% elif factor.level == 'medium' %}
+                                        <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+                                    {% else %}
+                                        <i class="fas fa-info-circle fa-2x text-info"></i>
+                                    {% endif %}
+                                </div>
+                                <h6 class="mb-2">{{ factor.factor }}</h6>
+                                <p class="small text-muted mb-0">{{ factor.description }}</p>
+                                <span class="badge bg-{% if factor.level == 'high' %}danger{% elif factor.level == 'medium' %}warning{% else %}info{% endif %} mt-2">
+                                    {{ factor.level|title }} Risk
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Industry Benchmark -->
+{% if prediction_result.industry_benchmark %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    Industry Benchmark
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p class="mb-2">
+                            <strong>{{ analysis.get_industry_type_display }} Industry Average Risk:</strong> 
+                            <span class="text-primary">{{ prediction_result.industry_benchmark.average_risk_percentage }}%</span>
+                        </p>
+                        <p class="mb-0 text-muted">
+                            Your startup's risk ({{ analysis.risk_percentage }}%) is 
+                            {% if analysis.risk_percentage < prediction_result.industry_benchmark.average_risk_percentage %}
+                                <span class="text-success fw-bold">{{ prediction_result.industry_benchmark.average_risk_percentage|floatformat:1|add:analysis.risk_percentage|floatformat:1 }}% lower</span> than industry average
+                            {% else %}
+                                <span class="text-warning fw-bold">{{ analysis.risk_percentage|add:prediction_result.industry_benchmark.average_risk_percentage|floatformat:1 }}% higher</span> than industry average
+                            {% endif %}
+                        </p>
+                        {% if prediction_result.industry_benchmark.sample_size > 0 %}
+                        <small class="text-muted">Based on {{ prediction_result.industry_benchmark.sample_size }} similar startups</small>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: {{ prediction_result.industry_benchmark.average_risk_percentage }}%"></div>
+                            <div class="progress-bar" role="progressbar" style="width: {{ analysis.risk_percentage|add:prediction_result.industry_benchmark.average_risk_percentage|floatformat:1 }}%; background-color: {{ analysis.get_risk_color }};"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <small class="text-muted">Industry Avg</small>
+                            <small class="text-muted">Your Startup</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Chart Section -->
+{% if analysis.chart_image %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>
+                    Visual Analysis
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ MEDIA_URL }}{{ analysis.chart_image }}" alt="Analysis Chart" class="img-fluid rounded shadow-sm">
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Action Buttons -->
+<div class="row">
+    <div class="col-12 text-center">
+        <a href="{% url 'analyzer:home' %}" class="btn btn-primary btn-lg me-3">
+            <i class="fas fa-plus me-2"></i>
+            Analyze Another Startup
+        </a>
+        <a href="{% url 'analyzer:history' %}" class="btn btn-outline-secondary btn-lg">
+            <i class="fas fa-history me-2"></i>
+            View All Analyses
+        </a>
+    </div>
+</div>
+{% endblock %}

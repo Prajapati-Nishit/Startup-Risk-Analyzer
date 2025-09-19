@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Detail - {{ analysis.company_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Header -->
+    <div class="col-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-chart-line me-2 text-primary"></i>
+                    {{ analysis.company_name }}
+                </h2>
+                <p class="text-muted mb-0">
+                    Detailed Analysis - {{ analysis.created_at|date:"F d, Y \a\t g:i A" }}
+                </p>
+            </div>
+            <div>
+                <a href="{% url 'analyzer:history' %}" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-arrow-left me-1"></i>Back to History
+                </a>
+                <a href="{% url 'analyzer:home' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>New Analysis
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Risk Overview -->
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">Risk Assessment</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="risk-circle mx-auto mb-3" style="width: 150px; height: 150px; border-radius: 50%; background: conic-gradient({{ analysis.get_risk_color }} {{ analysis.risk_percentage }}%, #e9ecef {{ analysis.risk_percentage }}%); display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 120px; height: 120px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                        <h1 class="mb-0" style="color: {{ analysis.get_risk_color }};">{{ analysis.risk_percentage }}%</h1>
+                        <small class="text-muted">Risk Score</small>
+                    </div>
+                </div>
+                
+                <h4 class="mb-3" style="color: {{ analysis.get_risk_color }};">
+                    {{ analysis.get_risk_level_display }}
+                </h4>
+                
+                <div class="row text-center">
+                    <div class="col-12 mb-3">
+                        <div class="bg-light p-3 rounded">
+                            <h5 class="text-success mb-1">{{ analysis.success_percentage }}%</h5>
+                            <small class="text-muted">Success Probability</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Company Details -->
+    <div class="col-lg-8 mb-4">
+        <div class="card h-100 border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">Company Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Industry</h6>
+                        <p class="mb-0">{{ analysis.get_industry_type_display }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Product Stage</h6>
+                        <p class="mb-0">{{ analysis.get_product_stage_display }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Total Funding</h6>
+                        <p class="mb-0">{{ analysis.funding_display }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Team Size</h6>
+                        <p class="mb-0">{{ analysis.team_size }} members</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Market Size</h6>
+                        <p class="mb-0">{{ analysis.market_size_display }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Founder Experience</h6>
+                        <p class="mb-0">{{ analysis.founder_experience }} years</p>
+                    </div>
+                    {% if analysis.monthly_revenue > 0 %}
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Monthly Revenue</h6>
+                        <p class="mb-0 text-success">₹{{ analysis.monthly_revenue|floatformat:0 }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Customer Count</h6>
+                        <p class="mb-0">{{ analysis.customer_count }}</p>
+                    </div>
+                    {% endif %}
+                    {% if analysis.burn_rate > 0 %}
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted mb-1">Monthly Burn Rate</h6>
+                        <p class="mb-0 text-warning">₹{{ analysis.burn_rate|floatformat:0 }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prediction History -->
+{% if prediction_history %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-history me-2"></i>
+                    Prediction History
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Model Version</th>
+                                <th>Confidence</th>
+                                <th>Risk Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for history in prediction_history %}
+                            <tr>
+                                <td>{{ history.created_at|date:"M d, Y g:i A" }}</td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ history.model_version }}</span>
+                                </td>
+                                <td>
+                                    {% if history.prediction_confidence %}
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: {{ history.prediction_confidence|floatformat:0 }}%">
+                                                {{ history.prediction_confidence|floatformat:0 }}%
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge" style="background-color: {{ analysis.get_risk_color }};">
+                                        {{ analysis.risk_percentage }}%
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Chart Section -->
+{% if analysis.chart_image %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>
+                    Visual Analysis
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ MEDIA_URL }}{{ analysis.chart_image }}" alt="Analysis Chart" class="img-fluid rounded shadow-sm">
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Actions -->
+<div class="row">
+    <div class="col-12 text-center">
+        <a href="{% url 'analyzer:home' %}" class="btn btn-primary btn-lg me-3">
+            <i class="fas fa-plus me-2"></i>
+            New Analysis
+        </a>
+        <a href="{% url 'analyzer:history' %}" class="btn btn-outline-secondary btn-lg">
+            <i class="fas fa-list me-2"></i>
+            View All Analyses
+        </a>
+    </div>
+</div>
+{% endblock %}

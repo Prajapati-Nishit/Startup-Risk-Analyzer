@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow border-0">
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                <h5 class="mb-0"><i class="fas fa-user-plus me-2"></i>Create Account</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger small">{{ form.email.errors|first }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Username (optional)</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="text-danger small">{{ form.username.errors|first }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Password</label>
+                            {{ form.password1 }}
+                            {% if form.password1.errors %}
+                                <div class="text-danger small">{{ form.password1.errors|first }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            {{ form.password2 }}
+                            {% if form.password2.errors %}
+                                <div class="text-danger small">{{ form.password2.errors|first }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        <i class="fas fa-user-plus me-1"></i>Create Account
+                    </button>
+                </form>
+                <p class="mt-3 text-center text-muted">
+                    Already have an account?
+                    <a href="{% url 'analyzer:login' %}">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    </div>
+{% endblock %}
+
+

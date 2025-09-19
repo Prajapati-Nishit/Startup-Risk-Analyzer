@@ -1,0 +1,1330 @@
+INFO 2025-08-16 12:08:32,344 autoreload 21352 19992 Watching for file changes with StatReloader
+INFO 2025-08-16 12:12:40,974 autoreload 22292 16196 Watching for file changes with StatReloader
+INFO 2025-08-16 13:21:00,368 autoreload 12480 15684 Watching for file changes with StatReloader
+INFO 2025-08-16 13:21:14,450 autoreload 2124 4936 Watching for file changes with StatReloader
+INFO 2025-08-16 13:23:23,660 autoreload 11004 16348 Watching for file changes with StatReloader
+INFO 2025-08-16 13:23:56,566 autoreload 3548 25328 Watching for file changes with StatReloader
+INFO 2025-08-16 13:32:51,179 autoreload 25376 14088 Watching for file changes with StatReloader
+ERROR 2025-08-16 13:32:58,497 log 25376 16584 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: analyzer_startupanalysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 41, in home
+    'total_analyses': StartupAnalysis.objects.count(),
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\query.py", line 604, in count
+    return self.query.get_count(using=self.db)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\sql\query.py", line 644, in get_count
+    return obj.get_aggregation(using, {"__count": Count("*")})["__count"]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\sql\query.py", line 626, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: analyzer_startupanalysis
+ERROR 2025-08-16 13:32:58,511 basehttp 25376 16584 "GET / HTTP/1.1" 500 137411
+WARNING 2025-08-16 13:32:58,914 log 25376 16584 Not Found: /favicon.ico
+WARNING 2025-08-16 13:32:58,915 basehttp 25376 16584 "GET /favicon.ico HTTP/1.1" 404 3409
+ERROR 2025-08-16 13:33:00,554 log 25376 9596 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: analyzer_startupanalysis
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 41, in home
+    'total_analyses': StartupAnalysis.objects.count(),
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\query.py", line 604, in count
+    return self.query.get_count(using=self.db)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\sql\query.py", line 644, in get_count
+    return obj.get_aggregation(using, {"__count": Count("*")})["__count"]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\sql\query.py", line 626, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: analyzer_startupanalysis
+ERROR 2025-08-16 13:33:00,557 basehttp 25376 9596 "GET / HTTP/1.1" 500 137548
+INFO 2025-08-16 13:35:00,292 autoreload 23128 23664 Watching for file changes with StatReloader
+INFO 2025-08-16 13:35:08,760 basehttp 23128 22556 "GET / HTTP/1.1" 200 17205
+WARNING 2025-08-16 13:35:10,306 log 23128 22556 Not Found: /favicon.ico
+WARNING 2025-08-16 13:35:10,306 basehttp 23128 22556 "GET /favicon.ico HTTP/1.1" 404 3409
+ERROR 2025-08-16 13:38:32,338 log 23128 2308 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 62, in home
+    return render(request, 'analyzer/home.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 705, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 615, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_class'
+ERROR 2025-08-16 13:38:32,344 basehttp 23128 2308 "GET / HTTP/1.1" 500 235892
+ERROR 2025-08-16 13:38:35,166 log 23128 2308 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 62, in home
+    return render(request, 'analyzer/home.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 705, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 615, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_class'
+ERROR 2025-08-16 13:38:35,170 basehttp 23128 2308 "GET / HTTP/1.1" 500 235892
+ERROR 2025-08-16 13:40:38,706 log 23128 22252 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 62, in home
+    return render(request, 'analyzer/home.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 705, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 615, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_class'
+ERROR 2025-08-16 13:40:38,710 basehttp 23128 22252 "GET / HTTP/1.1" 500 235892
+ERROR 2025-08-16 13:40:39,478 log 23128 22252 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 62, in home
+    return render(request, 'analyzer/home.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 705, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 615, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_class'
+ERROR 2025-08-16 13:40:39,482 basehttp 23128 22252 "GET / HTTP/1.1" 500 235892
+ERROR 2025-08-16 13:42:04,043 log 23128 10164 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 62, in home
+    return render(request, 'analyzer/home.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 705, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 615, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_class'
+ERROR 2025-08-16 13:42:04,047 basehttp 23128 10164 "GET / HTTP/1.1" 500 222884
+INFO 2025-08-16 13:44:34,322 autoreload 25028 22128 Watching for file changes with StatReloader
+ERROR 2025-08-16 13:44:41,364 log 25028 6596 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 62, in home
+    return render(request, 'analyzer/home.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 519, in parse
+    self.extend_nodelist(nodelist, compiled_result, token)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 540, in extend_nodelist
+    raise self.error(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: {% extends 'base.html' %} must be the first tag in 'analyzer/home.html'.
+ERROR 2025-08-16 13:44:41,369 basehttp 25028 6596 "GET / HTTP/1.1" 500 148399
+INFO 2025-08-16 13:50:19,785 autoreload 25028 22128 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-16 13:50:20,546 autoreload 3516 21276 Watching for file changes with StatReloader
+INFO 2025-08-16 13:50:26,848 autoreload 3516 21276 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-16 13:50:27,375 autoreload 6964 12424 Watching for file changes with StatReloader
+INFO 2025-08-16 13:50:30,636 autoreload 6964 12424 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-16 13:50:31,203 autoreload 6864 9860 Watching for file changes with StatReloader
+INFO 2025-08-16 13:51:36,051 autoreload 6864 9860 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-16 13:51:36,654 autoreload 5268 18120 Watching for file changes with StatReloader
+INFO 2025-08-16 13:51:38,510 autoreload 5268 18120 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-16 13:51:39,206 autoreload 14632 24020 Watching for file changes with StatReloader
+ERROR 2025-08-16 13:51:44,242 log 14632 3116 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 62, in home
+    return render(request, 'analyzer/home.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 79, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 177, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 519, in parse
+    self.extend_nodelist(nodelist, compiled_result, token)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 540, in extend_nodelist
+    raise self.error(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: {% extends 'base.html' %} must be the first tag in 'analyzer/home.html'.
+ERROR 2025-08-16 13:51:44,247 basehttp 14632 3116 "GET / HTTP/1.1" 500 148399
+INFO 2025-08-16 13:52:45,513 basehttp 14632 5112 "GET / HTTP/1.1" 200 14794
+INFO 2025-08-16 13:52:57,252 basehttp 14632 25280 "GET / HTTP/1.1" 200 14794
+INFO 2025-08-16 13:52:59,016 basehttp 14632 25280 "GET /history/ HTTP/1.1" 200 9019
+INFO 2025-08-16 13:53:02,698 basehttp 14632 22500 "GET / HTTP/1.1" 200 14794
+INFO 2025-08-16 13:53:26,212 basehttp 14632 5024 "GET / HTTP/1.1" 200 14794
+INFO 2025-08-16 14:15:42,167 basehttp 14632 23972 "POST / HTTP/1.1" 302 0
+INFO 2025-08-16 14:15:42,187 basehttp 14632 23972 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-16 14:15:42,215 basehttp 14632 23972 "GET / HTTP/1.1" 200 15138
+INFO 2025-08-17 21:47:11,437 autoreload 9036 24312 Watching for file changes with StatReloader
+INFO 2025-08-17 21:47:18,317 basehttp 9036 1952 "GET / HTTP/1.1" 200 14766
+WARNING 2025-08-17 21:47:18,595 log 9036 1952 Not Found: /favicon.ico
+WARNING 2025-08-17 21:47:18,595 basehttp 9036 1952 "GET /favicon.ico HTTP/1.1" 404 3409
+INFO 2025-08-17 21:47:29,043 basehttp 9036 1952 "GET /history/ HTTP/1.1" 200 9016
+INFO 2025-08-17 21:47:34,235 basehttp 9036 1952 "GET / HTTP/1.1" 200 14766
+INFO 2025-08-17 21:47:37,258 basehttp 9036 1952 "GET /history/ HTTP/1.1" 200 9016
+INFO 2025-08-17 21:47:38,360 basehttp 9036 1952 "GET / HTTP/1.1" 200 14766
+INFO 2025-08-17 21:47:42,440 basehttp 9036 1952 "GET /history/ HTTP/1.1" 200 9016
+INFO 2025-08-17 21:47:43,552 basehttp 9036 1952 "GET / HTTP/1.1" 200 14766
+INFO 2025-08-17 21:47:47,345 basehttp 9036 1952 "GET / HTTP/1.1" 200 14766
+INFO 2025-08-17 21:47:49,052 basehttp 9036 1952 "GET /history/ HTTP/1.1" 200 9016
+INFO 2025-08-17 21:47:53,879 basehttp 9036 1952 "GET / HTTP/1.1" 200 14766
+INFO 2025-08-17 21:58:35,814 basehttp 9036 22844 "POST / HTTP/1.1" 302 0
+INFO 2025-08-17 21:58:35,831 basehttp 9036 22844 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-17 21:58:35,857 basehttp 9036 22844 "GET / HTTP/1.1" 200 15110
+INFO 2025-08-17 23:00:16,022 autoreload 13908 12600 Watching for file changes with StatReloader
+INFO 2025-08-17 23:01:23,591 basehttp 13908 25552 "GET / HTTP/1.1" 200 14766
+INFO 2025-08-17 23:02:21,454 basehttp 13908 25552 "POST / HTTP/1.1" 302 0
+INFO 2025-08-17 23:02:23,830 basehttp 13908 25552 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-17 23:02:23,877 basehttp 13908 25552 "GET /results/ HTTP/1.1" 200 11550
+INFO 2025-08-17 23:02:24,029 basehttp 13908 25552 "GET /media/charts/analysis_1_20250817_230223.png HTTP/1.1" 200 256200
+ERROR 2025-08-17 23:03:42,089 log 13908 25552 Internal Server Error: /history/
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 223, in history
+    return render(request, 'analyzer/history.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 243, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'analysis_detail' not found. 'analysis_detail' is not a valid view function or pattern name.
+ERROR 2025-08-17 23:03:42,095 basehttp 13908 25552 "GET /history/ HTTP/1.1" 500 198071
+ERROR 2025-08-17 23:03:55,497 log 13908 25552 Internal Server Error: /history/
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 223, in history
+    return render(request, 'analyzer/history.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 243, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'analysis_detail' not found. 'analysis_detail' is not a valid view function or pattern name.
+ERROR 2025-08-17 23:03:55,501 basehttp 13908 25552 "GET /history/ HTTP/1.1" 500 198071
+INFO 2025-08-17 23:08:40,667 autoreload 13908 12600 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-17 23:08:41,455 autoreload 13012 22368 Watching for file changes with StatReloader
+ERROR 2025-08-17 23:08:50,606 log 13012 23180 Internal Server Error: /history/
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py", line 223, in history
+    return render(request, 'analyzer/history.html', context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 327, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 243, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\template\defaulttags.py", line 480, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'analysis_detail' not found. 'analysis_detail' is not a valid view function or pattern name.
+ERROR 2025-08-17 23:08:50,611 basehttp 13012 23180 "GET /history/ HTTP/1.1" 500 198208
+INFO 2025-08-17 23:14:10,990 autoreload 13012 22368 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-17 23:14:11,620 autoreload 19688 13528 Watching for file changes with StatReloader
+INFO 2025-08-17 23:14:13,477 autoreload 19688 13528 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-17 23:14:14,061 autoreload 24336 23056 Watching for file changes with StatReloader
+INFO 2025-08-17 23:14:30,039 autoreload 24336 23056 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-17 23:14:30,612 autoreload 20472 3304 Watching for file changes with StatReloader
+INFO 2025-08-17 23:14:46,652 autoreload 20472 3304 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-17 23:14:47,271 autoreload 17328 17548 Watching for file changes with StatReloader
+INFO 2025-08-17 23:17:11,803 autoreload 15064 25584 Watching for file changes with StatReloader
+INFO 2025-08-17 23:32:30,778 autoreload 15064 25584 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\models.py changed, reloading.
+INFO 2025-08-17 23:32:31,443 autoreload 18348 18712 Watching for file changes with StatReloader
+INFO 2025-08-17 23:44:27,264 autoreload 10808 17000 Watching for file changes with StatReloader
+INFO 2025-08-17 23:45:11,091 basehttp 10808 19964 "GET /results/ HTTP/1.1" 302 0
+INFO 2025-08-17 23:45:11,127 basehttp 10808 19964 "GET / HTTP/1.1" 200 17055
+INFO 2025-08-17 23:45:15,843 basehttp 10808 19964 "GET /history/ HTTP/1.1" 200 11534
+ERROR 2025-08-17 23:45:32,790 log 10808 19964 Internal Server Error: /history/1/
+Traceback (most recent call last):
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\Downloads\startup-risk-analyzer\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+TypeError: analysis_detail() got an unexpected keyword argument 'pk'
+ERROR 2025-08-17 23:45:32,792 basehttp 10808 19964 "GET /history/1/ HTTP/1.1" 500 66471
+INFO 2025-08-18 11:22:54,571 autoreload 10752 19288 Watching for file changes with StatReloader
+INFO 2025-08-18 11:24:36,410 autoreload 3164 12388 Watching for file changes with StatReloader
+INFO 2025-08-18 11:45:05,490 autoreload 23908 23152 Watching for file changes with StatReloader
+INFO 2025-08-18 11:45:11,663 basehttp 23908 3340 "GET / HTTP/1.1" 200 16739
+WARNING 2025-08-18 11:45:11,987 log 23908 3340 Not Found: /favicon.ico
+WARNING 2025-08-18 11:45:11,988 basehttp 23908 3340 "GET /favicon.ico HTTP/1.1" 404 3689
+INFO 2025-08-18 11:45:24,487 basehttp 23908 3340 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-18 11:45:26,702 basehttp 23908 3340 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-18 11:45:28,412 basehttp 23908 3340 "GET /history/ HTTP/1.1" 200 11534
+ERROR 2025-08-18 11:45:33,434 log 23908 10236 Internal Server Error: /history/1/
+Traceback (most recent call last):
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+TypeError: analysis_detail() got an unexpected keyword argument 'pk'
+ERROR 2025-08-18 11:45:33,435 basehttp 23908 10236 "GET /history/1/ HTTP/1.1" 500 64959
+INFO 2025-08-18 11:46:10,222 basehttp 23908 10236 "GET /history/?search=None&industry=&risk_level=low&product_stage=&date_from=&date_to= HTTP/1.1" 200 9034
+INFO 2025-08-18 11:46:17,396 basehttp 23908 10236 "GET /history/?search=None&industry=&risk_level=very_high&product_stage=&date_from=&date_to= HTTP/1.1" 200 9034
+INFO 2025-08-18 11:46:22,850 basehttp 23908 10236 "GET /history/?search=None&industry=&risk_level=medium&product_stage=&date_from=&date_to= HTTP/1.1" 200 9034
+INFO 2025-08-18 11:46:30,068 basehttp 23908 10236 "GET /history/?search=None&industry=&risk_level=&product_stage=&date_from=&date_to= HTTP/1.1" 200 9034
+INFO 2025-08-18 11:46:42,999 basehttp 23908 10236 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 11:46:51,852 basehttp 23908 10236 "GET /history/?search=None&industry=healthcare&risk_level=&product_stage=&date_from=&date_to= HTTP/1.1" 200 9034
+ERROR 2025-08-18 11:47:01,542 log 23908 10236 Internal Server Error: /history/1/
+Traceback (most recent call last):
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+TypeError: analysis_detail() got an unexpected keyword argument 'pk'
+ERROR 2025-08-18 11:47:01,544 basehttp 23908 10236 "GET /history/1/ HTTP/1.1" 500 64959
+ERROR 2025-08-18 11:47:08,745 log 23908 10236 Internal Server Error: /history/1/
+Traceback (most recent call last):
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+TypeError: analysis_detail() got an unexpected keyword argument 'pk'
+ERROR 2025-08-18 11:47:08,747 basehttp 23908 10236 "GET /history/1/ HTTP/1.1" 500 64959
+INFO 2025-08-18 12:31:41,032 autoreload 23908 23152 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-18 12:31:42,095 autoreload 15660 23132 Watching for file changes with StatReloader
+INFO 2025-08-18 12:31:52,853 autoreload 15660 23132 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-18 12:31:53,477 autoreload 22304 9824 Watching for file changes with StatReloader
+INFO 2025-08-18 12:32:00,471 autoreload 22304 9824 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-18 12:32:01,076 autoreload 4840 13664 Watching for file changes with StatReloader
+INFO 2025-08-18 14:06:43,046 autoreload 4840 13664 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-18 14:06:43,892 autoreload 23976 21768 Watching for file changes with StatReloader
+INFO 2025-08-18 14:06:52,130 autoreload 23976 21768 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-18 14:06:52,849 autoreload 27504 24052 Watching for file changes with StatReloader
+INFO 2025-08-18 14:06:54,816 autoreload 27504 24052 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-18 14:06:55,447 autoreload 18508 24908 Watching for file changes with StatReloader
+INFO 2025-08-18 14:06:58,428 autoreload 18508 24908 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-18 14:06:59,041 autoreload 22196 2436 Watching for file changes with StatReloader
+INFO 2025-08-18 14:07:07,075 autoreload 22196 2436 C:\Users\praja\Downloads\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-18 14:07:07,782 autoreload 18872 6104 Watching for file changes with StatReloader
+INFO 2025-08-18 14:07:14,732 basehttp 18872 10480 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 14:07:17,680 basehttp 18872 10480 "GET /history/1/ HTTP/1.1" 200 11612
+INFO 2025-08-18 14:07:17,708 basehttp 18872 10480 "GET /media/charts/analysis_1_20250817_230223.png HTTP/1.1" 304 0
+INFO 2025-08-18 14:07:35,086 basehttp 18872 2416 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 14:07:39,765 basehttp 18872 9940 "GET /history/1/ HTTP/1.1" 200 11612
+INFO 2025-08-18 14:07:45,688 basehttp 18872 9940 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 14:07:49,136 basehttp 18872 9940 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-18 14:07:50,499 basehttp 18872 26420 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 14:07:53,406 basehttp 18872 26420 "GET /history/1/ HTTP/1.1" 200 11612
+INFO 2025-08-18 14:08:02,916 basehttp 18872 27372 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 14:08:39,438 basehttp 18872 21620 "GET /history/?search=None&industry=healthcare&risk_level=&product_stage=&date_from=&date_to= HTTP/1.1" 200 9034
+INFO 2025-08-18 17:46:21,144 autoreload 6228 27460 Watching for file changes with StatReloader
+INFO 2025-08-18 17:46:26,433 basehttp 6228 23576 "GET / HTTP/1.1" 200 16739
+WARNING 2025-08-18 17:46:26,803 log 6228 23576 Not Found: /favicon.ico
+WARNING 2025-08-18 17:46:26,804 basehttp 6228 23576 "GET /favicon.ico HTTP/1.1" 404 3698
+INFO 2025-08-18 17:46:30,443 basehttp 6228 23576 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 17:46:33,433 basehttp 6228 23576 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-18 17:46:41,128 basehttp 6228 23576 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 17:48:45,926 basehttp 6228 15636 "GET /history/ HTTP/1.1" 200 11534
+INFO 2025-08-18 17:48:59,274 basehttp 6228 15636 "GET /history/ HTTP/1.1" 200 11796
+INFO 2025-08-18 17:49:06,307 basehttp 6228 15636 "GET /history/?search=&industry=healthcare&risk_level=&product_stage=&date_from=&date_to= HTTP/1.1" 200 11814
+INFO 2025-08-18 17:49:17,258 basehttp 6228 15636 "GET /history/?search=&industry=healthcare&risk_level=medium&product_stage=&date_from=&date_to= HTTP/1.1" 200 11814
+INFO 2025-08-18 17:49:22,952 basehttp 6228 15636 "GET /history/?search=&industry=healthcare&risk_level=high&product_stage=&date_from=&date_to= HTTP/1.1" 200 9061
+INFO 2025-08-18 17:49:27,627 basehttp 6228 15636 "GET /history/?search=&industry=healthcare&risk_level=medium&product_stage=&date_from=&date_to= HTTP/1.1" 200 11814
+INFO 2025-08-18 17:49:34,870 basehttp 6228 15636 "GET /history/?search=&industry=&risk_level=&product_stage=&date_from=&date_to= HTTP/1.1" 200 11814
+INFO 2025-08-18 17:49:57,419 basehttp 6228 15636 "GET /history/?search=&industry=&risk_level=&product_stage=&date_from=2025-08-18&date_to=2025-08-18 HTTP/1.1" 200 9081
+INFO 2025-08-18 17:50:05,667 basehttp 6228 15636 "GET /history/?search=&industry=&risk_level=&product_stage=&date_from=2025-08-18&date_to=2025-08-17 HTTP/1.1" 200 9081
+INFO 2025-08-18 17:50:12,142 basehttp 6228 15636 "GET /history/?search=&industry=&risk_level=&product_stage=&date_from=2025-08-17&date_to=2025-08-17 HTTP/1.1" 200 11834
+INFO 2025-08-18 17:50:23,819 basehttp 6228 15636 "GET /history/1/ HTTP/1.1" 200 11612
+INFO 2025-08-18 17:50:23,845 basehttp 6228 15636 "GET /media/charts/analysis_1_20250817_230223.png HTTP/1.1" 304 0
+INFO 2025-08-20 10:31:39,264 autoreload 7336 9872 Watching for file changes with StatReloader
+INFO 2025-08-20 10:31:46,409 basehttp 7336 6756 "GET / HTTP/1.1" 200 16739
+WARNING 2025-08-20 10:31:46,697 log 7336 6756 Not Found: /favicon.ico
+WARNING 2025-08-20 10:31:46,698 basehttp 7336 6756 "GET /favicon.ico HTTP/1.1" 404 3698
+INFO 2025-08-20 10:31:55,553 basehttp 7336 14708 "GET /history/ HTTP/1.1" 200 11796
+INFO 2025-08-20 10:31:57,483 basehttp 7336 14708 "GET /history/1/ HTTP/1.1" 200 11612
+INFO 2025-08-20 10:31:57,504 basehttp 7336 14708 "GET /media/charts/analysis_1_20250817_230223.png HTTP/1.1" 304 0
+INFO 2025-08-20 11:21:29,871 basehttp 7336 22516 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-20 11:24:24,396 basehttp 7336 24128 "GET /history/ HTTP/1.1" 200 11796
+INFO 2025-08-20 11:24:38,326 basehttp 7336 24128 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-20 11:24:58,823 basehttp 7336 24128 "GET /history/ HTTP/1.1" 200 11796
+INFO 2025-08-20 11:25:01,783 basehttp 7336 28104 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-20 11:26:35,099 basehttp 7336 26564 "POST / HTTP/1.1" 302 0
+INFO 2025-08-20 11:26:50,134 basehttp 7336 26564 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-20 11:26:50,188 basehttp 7336 26564 "GET /results/ HTTP/1.1" 200 11542
+INFO 2025-08-20 11:26:50,349 basehttp 7336 26564 "GET /media/charts/analysis_2_20250820_112649.png HTTP/1.1" 200 254647
+INFO 2025-08-20 11:29:34,303 basehttp 7336 26984 "GET / HTTP/1.1" 200 16739
+INFO 2025-08-20 11:55:34,192 basehttp 7336 22028 "POST / HTTP/1.1" 302 0
+INFO 2025-08-20 11:55:36,034 basehttp 7336 22028 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-20 11:55:36,073 basehttp 7336 22028 "GET /results/ HTTP/1.1" 200 11517
+INFO 2025-08-20 11:55:36,171 basehttp 7336 22028 "GET /media/charts/analysis_3_20250820_115534.png HTTP/1.1" 200 261860
+INFO 2025-08-20 11:56:00,343 basehttp 7336 22028 "GET /history/ HTTP/1.1" 200 17109
+INFO 2025-08-20 11:56:09,781 basehttp 7336 22028 "GET /history/2/ HTTP/1.1" 200 11603
+INFO 2025-08-20 11:56:09,839 basehttp 7336 22028 "GET /media/charts/analysis_2_20250820_112649.png HTTP/1.1" 304 0
+INFO 2025-08-20 11:56:20,171 basehttp 7336 22028 "GET /history/ HTTP/1.1" 200 17109
+INFO 2025-08-20 18:57:47,443 autoreload 14040 23056 Watching for file changes with StatReloader
+INFO 2025-08-20 18:57:54,016 basehttp 14040 18552 "GET / HTTP/1.1" 200 16739
+WARNING 2025-08-20 18:57:54,264 log 14040 18552 Not Found: /favicon.ico
+WARNING 2025-08-20 18:57:54,265 basehttp 14040 18552 "GET /favicon.ico HTTP/1.1" 404 3698
+INFO 2025-08-20 18:58:05,734 basehttp 14040 24244 "GET /history/ HTTP/1.1" 200 17109
+INFO 2025-08-20 18:58:10,250 basehttp 14040 24500 "GET /history/3/ HTTP/1.1" 200 11591
+INFO 2025-08-20 18:58:10,277 basehttp 14040 24500 "GET /media/charts/analysis_3_20250820_115534.png HTTP/1.1" 304 0
+INFO 2025-08-21 14:44:24,613 autoreload 27876 30460 Watching for file changes with StatReloader
+INFO 2025-08-21 14:44:31,398 basehttp 27876 15016 "GET / HTTP/1.1" 200 16739
+WARNING 2025-08-21 14:44:31,648 log 27876 15016 Not Found: /favicon.ico
+WARNING 2025-08-21 14:44:31,648 basehttp 27876 15016 "GET /favicon.ico HTTP/1.1" 404 3698
+INFO 2025-08-21 14:47:05,372 autoreload 27876 30460 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 14:47:06,153 autoreload 22156 28504 Watching for file changes with StatReloader
+INFO 2025-08-21 14:47:10,265 autoreload 22156 28504 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 14:47:11,106 autoreload 10996 9732 Watching for file changes with StatReloader
+INFO 2025-08-21 14:47:15,228 autoreload 10996 9732 E:\startup-risk-analyzer\startup_risk_analyzer\settings.py changed, reloading.
+INFO 2025-08-21 14:47:15,934 autoreload 17800 7964 Watching for file changes with StatReloader
+INFO 2025-08-21 14:47:45,593 autoreload 17800 7964 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 14:47:46,322 autoreload 18016 30692 Watching for file changes with StatReloader
+INFO 2025-08-21 14:48:21,078 autoreload 18016 30692 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 14:48:21,770 autoreload 1152 2264 Watching for file changes with StatReloader
+INFO 2025-08-21 14:56:26,970 basehttp 1152 6812 "GET / HTTP/1.1" 200 17106
+INFO 2025-08-21 15:03:37,040 basehttp 1152 30240 "GET /login/ HTTP/1.1" 200 5858
+INFO 2025-08-21 15:03:47,863 basehttp 1152 29516 "POST /login/ HTTP/1.1" 200 6211
+INFO 2025-08-21 15:03:51,878 basehttp 1152 29516 "GET /signup/ HTTP/1.1" 200 6613
+INFO 2025-08-21 16:42:50,582 basehttp 1152 20016 "GET /signup/ HTTP/1.1" 200 6613
+INFO 2025-08-21 16:55:52,795 basehttp 1152 25248 "POST /signup/ HTTP/1.1" 200 7228
+INFO 2025-08-21 16:56:18,645 basehttp 1152 16480 "POST /signup/ HTTP/1.1" 200 7345
+INFO 2025-08-21 16:56:35,573 basehttp 1152 28028 "POST /signup/ HTTP/1.1" 302 0
+INFO 2025-08-21 16:56:35,604 basehttp 1152 28028 "GET / HTTP/1.1" 200 17361
+ERROR 2025-08-21 16:56:45,051 log 1152 23468 Internal Server Error: /history/
+Traceback (most recent call last):
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "E:\startup-risk-analyzer\analyzer\views.py", line 194, in history
+    if filter_form.cleaned_data['risk_level']:
+       ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'risk_level'
+ERROR 2025-08-21 16:56:45,057 basehttp 1152 23468 "GET /history/ HTTP/1.1" 500 73041
+ERROR 2025-08-21 16:56:48,203 log 1152 23468 Internal Server Error: /history/
+Traceback (most recent call last):
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "E:\startup-risk-analyzer\analyzer\views.py", line 194, in history
+    if filter_form.cleaned_data['risk_level']:
+       ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'risk_level'
+ERROR 2025-08-21 16:56:48,205 basehttp 1152 23468 "GET /history/ HTTP/1.1" 500 73178
+INFO 2025-08-21 16:56:59,382 basehttp 1152 2072 "GET / HTTP/1.1" 200 17040
+INFO 2025-08-21 16:57:00,829 basehttp 1152 2072 "GET / HTTP/1.1" 200 17040
+ERROR 2025-08-21 16:57:05,226 log 1152 3876 Internal Server Error: /history/
+Traceback (most recent call last):
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "E:\startup-risk-analyzer\analyzer\views.py", line 194, in history
+    if filter_form.cleaned_data['risk_level']:
+       ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'risk_level'
+ERROR 2025-08-21 16:57:05,228 basehttp 1152 3876 "GET /history/ HTTP/1.1" 500 73041
+INFO 2025-08-21 16:58:20,824 autoreload 1152 2264 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 16:58:22,279 autoreload 14008 4104 Watching for file changes with StatReloader
+INFO 2025-08-21 16:58:34,599 basehttp 14008 24072 "GET /history/ HTTP/1.1" 200 16584
+INFO 2025-08-21 16:58:37,114 basehttp 14008 24072 "GET /history/ HTTP/1.1" 200 16584
+INFO 2025-08-21 16:58:38,292 basehttp 14008 24072 "GET / HTTP/1.1" 200 17040
+INFO 2025-08-21 16:58:40,800 basehttp 14008 24072 "GET /history/ HTTP/1.1" 200 16584
+INFO 2025-08-21 16:58:44,693 basehttp 14008 16828 "GET /history/3/ HTTP/1.1" 200 11892
+INFO 2025-08-21 16:58:44,731 basehttp 14008 16828 "GET /media/charts/analysis_3_20250820_115534.png HTTP/1.1" 304 0
+INFO 2025-08-21 16:59:05,819 basehttp 14008 30684 "GET / HTTP/1.1" 200 17040
+INFO 2025-08-21 17:05:06,447 basehttp 14008 28572 "GET /history/ HTTP/1.1" 200 16584
+INFO 2025-08-21 17:05:10,410 basehttp 14008 1324 "GET /history/3/ HTTP/1.1" 200 11892
+INFO 2025-08-21 17:05:22,416 basehttp 14008 26436 "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-08-21 17:05:22,428 basehttp 14008 26436 "GET /login/ HTTP/1.1" 200 6172
+INFO 2025-08-21 17:05:29,496 basehttp 14008 22716 "GET /signup/ HTTP/1.1" 200 6613
+INFO 2025-08-21 17:09:10,342 basehttp 14008 18408 "POST /signup/ HTTP/1.1" 302 0
+INFO 2025-08-21 17:09:10,359 basehttp 14008 18408 "GET / HTTP/1.1" 200 17349
+INFO 2025-08-21 17:09:20,934 basehttp 14008 22632 "GET /history/ HTTP/1.1" 200 16572
+INFO 2025-08-21 17:09:49,050 basehttp 14008 18388 "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-08-21 17:09:49,057 basehttp 14008 18388 "GET /login/ HTTP/1.1" 200 6172
+INFO 2025-08-21 17:09:51,095 basehttp 14008 18388 "GET /history/ HTTP/1.1" 302 0
+INFO 2025-08-21 17:09:51,108 basehttp 14008 18388 "GET /login/?next=/history/ HTTP/1.1" 200 5858
+INFO 2025-08-21 17:09:52,961 basehttp 14008 18388 "GET /history/ HTTP/1.1" 302 0
+INFO 2025-08-21 17:09:52,974 basehttp 14008 18388 "GET /login/?next=/history/ HTTP/1.1" 200 5858
+INFO 2025-08-21 17:09:54,208 basehttp 14008 22608 "GET / HTTP/1.1" 200 17106
+INFO 2025-08-21 17:11:02,944 basehttp 14008 11164 "POST / HTTP/1.1" 302 0
+INFO 2025-08-21 17:11:02,963 basehttp 14008 11164 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-21 17:11:02,986 basehttp 14008 11164 "GET /login/?next=/analyze/ HTTP/1.1" 200 5858
+INFO 2025-08-21 17:11:17,026 basehttp 14008 25844 "POST /login/?next=/analyze/ HTTP/1.1" 200 6208
+INFO 2025-08-21 17:11:36,437 basehttp 14008 12940 "POST /login/?next=/analyze/ HTTP/1.1" 200 6208
+INFO 2025-08-21 17:12:36,737 basehttp 14008 23540 "POST /login/?next=/analyze/ HTTP/1.1" 200 6211
+INFO 2025-08-21 17:12:42,828 basehttp 14008 23540 "GET /login/ HTTP/1.1" 200 5858
+INFO 2025-08-21 17:12:45,264 basehttp 14008 18084 "GET / HTTP/1.1" 200 17106
+INFO 2025-08-21 17:12:48,802 basehttp 14008 18084 "GET /login/ HTTP/1.1" 200 5858
+INFO 2025-08-21 17:13:05,091 basehttp 14008 18084 "POST /login/ HTTP/1.1" 200 6211
+INFO 2025-08-21 17:13:07,404 basehttp 14008 18084 "GET /signup/ HTTP/1.1" 200 6613
+INFO 2025-08-21 17:13:17,756 basehttp 14008 18084 "POST /signup/ HTTP/1.1" 200 7346
+INFO 2025-08-21 17:13:22,738 basehttp 14008 18084 "GET /login/ HTTP/1.1" 200 5858
+INFO 2025-08-21 17:13:28,926 basehttp 14008 18084 "POST /login/ HTTP/1.1" 200 6208
+INFO 2025-08-21 17:13:58,357 basehttp 14008 24168 "GET /history/ HTTP/1.1" 302 0
+INFO 2025-08-21 17:13:58,382 basehttp 14008 24168 "GET /login/?next=/history/ HTTP/1.1" 200 5858
+INFO 2025-08-21 17:15:42,035 autoreload 14008 4104 E:\startup-risk-analyzer\analyzer\models.py changed, reloading.
+INFO 2025-08-21 17:15:42,941 autoreload 13656 22544 Watching for file changes with StatReloader
+INFO 2025-08-21 17:16:20,958 autoreload 13656 22544 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 17:16:21,681 autoreload 18380 13084 Watching for file changes with StatReloader
+INFO 2025-08-21 17:16:32,803 autoreload 18380 13084 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 17:16:33,543 autoreload 6748 13220 Watching for file changes with StatReloader
+INFO 2025-08-21 17:20:57,778 autoreload 6748 13220 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 17:20:58,524 autoreload 6772 21192 Watching for file changes with StatReloader
+INFO 2025-08-21 17:39:59,884 basehttp 6772 28996 "GET /login/?next=/history/ HTTP/1.1" 200 5729
+INFO 2025-08-21 17:40:00,611 basehttp 6772 28996 "GET /login/?next=/history/ HTTP/1.1" 200 5729
+INFO 2025-08-21 17:40:09,334 basehttp 6772 26908 "POST /login/?next=/history/ HTTP/1.1" 200 5754
+INFO 2025-08-21 17:40:10,667 basehttp 6772 26908 "POST /login/?next=/history/ HTTP/1.1" 200 5925
+INFO 2025-08-21 18:19:10,190 autoreload 17336 4712 Watching for file changes with StatReloader
+INFO 2025-08-21 18:19:33,325 basehttp 17336 2528 "GET / HTTP/1.1" 200 16977
+INFO 2025-08-21 18:19:46,536 basehttp 17336 28056 "GET /login/ HTTP/1.1" 200 5729
+INFO 2025-08-21 18:20:11,503 basehttp 17336 23760 "POST /login/ HTTP/1.1" 200 5754
+INFO 2025-08-21 18:20:19,573 basehttp 17336 17256 "POST /login/ HTTP/1.1" 200 5754
+INFO 2025-08-21 18:20:35,837 basehttp 17336 8384 "POST /login/ HTTP/1.1" 200 5751
+INFO 2025-08-21 18:20:37,475 basehttp 17336 8384 "GET /signup/ HTTP/1.1" 200 6484
+INFO 2025-08-21 18:20:46,843 basehttp 17336 14704 "GET /login/ HTTP/1.1" 200 5729
+INFO 2025-08-21 18:20:48,705 basehttp 17336 14704 "GET /login/ HTTP/1.1" 200 5729
+INFO 2025-08-21 18:20:51,017 basehttp 17336 14704 "GET /signup/ HTTP/1.1" 200 6484
+INFO 2025-08-21 18:21:23,029 basehttp 17336 21152 "POST /signup/ HTTP/1.1" 200 7044
+INFO 2025-08-21 18:21:32,384 basehttp 17336 23936 "GET /login/ HTTP/1.1" 200 5729
+INFO 2025-08-21 18:21:48,175 basehttp 17336 5764 "POST /login/ HTTP/1.1" 200 5924
+INFO 2025-08-21 18:22:06,525 basehttp 17336 5696 "POST /login/ HTTP/1.1" 200 5754
+INFO 2025-08-21 18:26:02,410 autoreload 17336 4712 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 18:26:03,347 autoreload 18024 30376 Watching for file changes with StatReloader
+INFO 2025-08-21 18:26:07,590 autoreload 18024 30376 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 18:26:08,569 autoreload 28856 28076 Watching for file changes with StatReloader
+INFO 2025-08-21 18:26:18,959 autoreload 28856 28076 E:\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-21 18:26:19,903 autoreload 24196 8220 Watching for file changes with StatReloader
+INFO 2025-08-21 18:36:53,931 basehttp 24196 19732 "POST /login/ HTTP/1.1" 200 6084
+INFO 2025-08-21 18:36:57,782 basehttp 24196 19732 "GET / HTTP/1.1" 200 16977
+INFO 2025-08-21 18:37:06,089 basehttp 24196 16364 "GET /login/ HTTP/1.1" 200 5911
+INFO 2025-08-21 18:37:31,278 basehttp 24196 13260 "POST /login/ HTTP/1.1" 302 0
+INFO 2025-08-21 18:37:31,304 basehttp 24196 13260 "GET / HTTP/1.1" 200 17409
+INFO 2025-08-21 18:37:37,275 basehttp 24196 13260 "GET /history/ HTTP/1.1" 200 8572
+INFO 2025-08-21 18:37:40,314 basehttp 24196 13260 "GET / HTTP/1.1" 200 17094
+INFO 2025-08-21 18:40:25,226 basehttp 24196 17304 "GET / HTTP/1.1" 200 17094
+INFO 2025-08-21 18:40:27,620 basehttp 24196 16344 "GET /history/ HTTP/1.1" 200 8572
+INFO 2025-08-21 18:40:32,474 basehttp 24196 16344 "GET / HTTP/1.1" 200 17094
+INFO 2025-08-21 18:47:31,241 autoreload 24196 8220 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 18:47:32,212 autoreload 9648 27764 Watching for file changes with StatReloader
+INFO 2025-08-21 18:47:36,432 autoreload 9648 27764 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 18:47:37,120 autoreload 19932 17240 Watching for file changes with StatReloader
+INFO 2025-08-21 18:47:58,229 basehttp 19932 25576 "GET / HTTP/1.1" 200 15121
+INFO 2025-08-21 18:48:03,756 basehttp 19932 25576 "GET / HTTP/1.1" 200 15121
+INFO 2025-08-21 18:48:33,161 basehttp 19932 13616 "GET /history/ HTTP/1.1" 200 8572
+INFO 2025-08-21 18:51:05,668 autoreload 19932 17240 E:\startup-risk-analyzer\analyzer\models.py changed, reloading.
+INFO 2025-08-21 18:51:06,683 autoreload 30696 17940 Watching for file changes with StatReloader
+INFO 2025-08-21 18:52:12,271 autoreload 30696 17940 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 18:52:13,054 autoreload 24356 26472 Watching for file changes with StatReloader
+INFO 2025-08-21 18:53:50,022 autoreload 24356 26472 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 18:53:50,749 autoreload 13052 28124 Watching for file changes with StatReloader
+INFO 2025-08-21 18:54:13,646 autoreload 13052 28124 E:\startup-risk-analyzer\analyzer\models.py changed, reloading.
+INFO 2025-08-21 18:54:14,305 autoreload 27768 14412 Watching for file changes with StatReloader
+INFO 2025-08-21 18:54:47,441 basehttp 27768 22964 "GET /history/ HTTP/1.1" 200 8572
+INFO 2025-08-21 18:54:49,201 basehttp 27768 22964 "GET / HTTP/1.1" 200 15129
+INFO 2025-08-21 18:54:53,257 basehttp 27768 22964 "GET / HTTP/1.1" 200 15129
+INFO 2025-08-21 18:55:01,423 basehttp 27768 30084 "GET /history/ HTTP/1.1" 200 8572
+INFO 2025-08-21 18:55:52,135 basehttp 27768 30592 "GET / HTTP/1.1" 200 15129
+INFO 2025-08-21 18:56:33,373 basehttp 27768 24812 "GET / HTTP/1.1" 200 15138
+INFO 2025-08-21 18:56:49,133 basehttp 27768 1328 "GET / HTTP/1.1" 200 15142
+INFO 2025-08-21 18:57:01,453 basehttp 27768 13052 "GET /history/ HTTP/1.1" 200 8572
+INFO 2025-08-21 18:58:16,583 autoreload 27768 14412 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 18:58:17,701 autoreload 24544 26872 Watching for file changes with StatReloader
+INFO 2025-08-21 18:58:21,905 autoreload 24544 26872 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 18:58:22,674 autoreload 28184 28920 Watching for file changes with StatReloader
+INFO 2025-08-21 19:08:27,006 basehttp 28184 22768 "GET /history/ HTTP/1.1" 200 9398
+INFO 2025-08-21 19:18:03,553 basehttp 28184 29540 "GET / HTTP/1.1" 200 15142
+INFO 2025-08-21 19:18:16,009 basehttp 28184 29060 "GET /history/ HTTP/1.1" 200 9398
+INFO 2025-08-21 19:18:18,625 basehttp 28184 1328 "GET / HTTP/1.1" 200 15142
+INFO 2025-08-21 19:18:27,070 basehttp 28184 1328 "GET / HTTP/1.1" 200 15142
+INFO 2025-08-21 19:20:47,161 basehttp 28184 29680 "POST / HTTP/1.1" 302 0
+INFO 2025-08-21 19:20:51,617 basehttp 28184 29680 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-21 19:20:51,673 basehttp 28184 29680 "GET /results/ HTTP/1.1" 200 11877
+INFO 2025-08-21 19:20:51,851 basehttp 28184 29680 "GET /media/charts/analysis_4_20250821_192050.png HTTP/1.1" 200 258249
+INFO 2025-08-21 19:21:11,555 basehttp 28184 25868 "GET /media/charts/analysis_4_20250821_192050.png HTTP/1.1" 304 0
+INFO 2025-08-21 19:21:44,918 basehttp 28184 26108 "GET /history/ HTTP/1.1" 200 12128
+INFO 2025-08-21 19:21:47,872 basehttp 28184 26108 "GET / HTTP/1.1" 200 17115
+INFO 2025-08-21 19:21:53,432 basehttp 28184 17584 "GET /history/ HTTP/1.1" 200 12128
+INFO 2025-08-21 19:22:00,376 basehttp 28184 22532 "GET /history/?search=&industry=&risk_level=high&product_stage=&date_from=&date_to= HTTP/1.1" 200 12146
+INFO 2025-08-21 19:22:06,471 basehttp 28184 22532 "GET /history/?search=&industry=&risk_level=low&product_stage=&date_from=&date_to= HTTP/1.1" 200 9416
+INFO 2025-08-21 19:22:11,864 basehttp 28184 25780 "GET /history/?search=&industry=&risk_level=&product_stage=&date_from=&date_to= HTTP/1.1" 200 12146
+INFO 2025-08-21 19:22:15,992 basehttp 28184 25780 "GET / HTTP/1.1" 200 17115
+INFO 2025-08-21 19:22:20,592 basehttp 28184 20472 "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-08-21 19:22:20,602 basehttp 28184 20472 "GET /login/ HTTP/1.1" 200 6225
+INFO 2025-08-21 19:22:24,347 basehttp 28184 20472 "GET / HTTP/1.1" 200 15025
+INFO 2025-08-21 19:22:29,318 basehttp 28184 24988 "GET /login/ HTTP/1.1" 200 5911
+INFO 2025-08-21 19:22:44,968 basehttp 28184 23136 "GET /password-reset/ HTTP/1.1" 200 5069
+ERROR 2025-08-21 19:22:53,639 log 28184 16064 Internal Server Error: /password-reset/
+Traceback (most recent call last):
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\contrib\auth\views.py", line 229, in dispatch
+    return super().dispatch(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\views\generic\edit.py", line 151, in post
+    return self.form_valid(form)
+           ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\contrib\auth\views.py", line 243, in form_valid
+    return super().form_valid(form)
+           ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\views\generic\edit.py", line 63, in form_valid
+    return HttpResponseRedirect(self.get_success_url())
+                                ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\views\generic\edit.py", line 57, in get_success_url
+    if not self.success_url:
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 187, in __wrapper__
+    result = func(*self._args, **self._kw)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "C:\Users\praja\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 831, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'password_reset_done' not found. 'password_reset_done' is not a valid view function or pattern name.
+ERROR 2025-08-21 19:22:53,646 basehttp 28184 16064 "POST /password-reset/ HTTP/1.1" 500 134135
+INFO 2025-08-21 19:24:06,333 autoreload 28184 28920 E:\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-21 19:24:08,012 autoreload 6812 18916 Watching for file changes with StatReloader
+INFO 2025-08-21 19:24:23,188 basehttp 6812 27660 "POST /password-reset/ HTTP/1.1" 302 0
+INFO 2025-08-21 19:24:23,201 basehttp 6812 27660 "GET /password-reset/done/ HTTP/1.1" 200 4486
+INFO 2025-08-21 19:24:33,616 basehttp 6812 4376 "GET /login/ HTTP/1.1" 200 5911
+INFO 2025-08-21 19:37:40,740 basehttp 6812 28704 "GET /password-reset/ HTTP/1.1" 200 5069
+INFO 2025-08-21 19:37:45,612 basehttp 6812 29040 "POST /password-reset/ HTTP/1.1" 302 0
+INFO 2025-08-21 19:37:45,624 basehttp 6812 29040 "GET /password-reset/done/ HTTP/1.1" 200 4486
+INFO 2025-08-21 20:34:25,528 basehttp 6812 6496 "GET /login/ HTTP/1.1" 200 5911
+INFO 2025-08-21 20:34:27,429 basehttp 6812 6496 "GET /password-reset/ HTTP/1.1" 200 5069
+INFO 2025-08-21 20:34:40,974 autoreload 6812 18916 E:\startup-risk-analyzer\analyzer\forms.py changed, reloading.
+INFO 2025-08-21 20:34:42,324 autoreload 2756 29432 Watching for file changes with StatReloader
+INFO 2025-08-21 20:34:46,679 autoreload 2756 29432 E:\startup-risk-analyzer\analyzer\views.py changed, reloading.
+INFO 2025-08-21 20:34:47,490 autoreload 16620 25984 Watching for file changes with StatReloader
+INFO 2025-08-21 20:34:51,631 autoreload 16620 25984 E:\startup-risk-analyzer\analyzer\urls.py changed, reloading.
+INFO 2025-08-21 20:34:52,811 autoreload 30216 30220 Watching for file changes with StatReloader
+INFO 2025-08-21 20:35:26,960 basehttp 30216 27044 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-08-21 20:35:29,217 basehttp 30216 27044 "GET /password-reset-simple/ HTTP/1.1" 200 5827
+INFO 2025-08-21 20:35:37,625 basehttp 30216 25392 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-08-21 20:35:49,946 basehttp 30216 27244 "POST /login/ HTTP/1.1" 302 0
+INFO 2025-08-21 20:35:49,978 basehttp 30216 27244 "GET / HTTP/1.1" 200 15445
+INFO 2025-08-21 20:35:55,753 basehttp 30216 2852 "GET /history/ HTTP/1.1" 200 9386
+INFO 2025-08-21 20:35:58,335 basehttp 30216 2852 "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-08-21 20:35:58,342 basehttp 30216 2852 "GET /login/ HTTP/1.1" 200 6232
+INFO 2025-08-21 20:35:59,712 basehttp 30216 2852 "GET /signup/ HTTP/1.1" 200 6484
+INFO 2025-08-21 20:36:00,793 basehttp 30216 2852 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-08-21 20:36:26,118 basehttp 30216 14436 "POST /login/ HTTP/1.1" 302 0
+INFO 2025-08-21 20:36:26,139 basehttp 30216 14436 "GET / HTTP/1.1" 200 17430
+INFO 2025-08-21 20:36:33,015 basehttp 30216 14436 "GET /history/ HTTP/1.1" 200 12128
+INFO 2025-08-21 20:41:32,649 autoreload 2804 29328 Watching for file changes with StatReloader
+INFO 2025-08-21 20:41:37,152 basehttp 2804 21760 "GET / HTTP/1.1" 200 17115
+WARNING 2025-08-21 20:41:37,522 log 2804 21760 Not Found: /favicon.ico
+WARNING 2025-08-21 20:41:37,523 basehttp 2804 21760 "GET /favicon.ico HTTP/1.1" 404 5873
+INFO 2025-08-21 20:41:42,047 basehttp 2804 21760 "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-08-21 20:41:42,057 basehttp 2804 21760 "GET /login/ HTTP/1.1" 200 6232
+INFO 2025-08-21 20:41:46,044 basehttp 2804 21760 "GET /signup/ HTTP/1.1" 200 6484
+INFO 2025-08-21 20:42:05,054 basehttp 2804 30612 "POST /signup/ HTTP/1.1" 302 0
+INFO 2025-08-21 20:42:05,076 basehttp 2804 30612 "GET / HTTP/1.1" 200 15451
+INFO 2025-08-21 20:45:20,242 basehttp 2804 18408 "POST / HTTP/1.1" 302 0
+INFO 2025-08-21 20:45:24,500 basehttp 2804 18408 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-21 20:45:24,558 basehttp 2804 18408 "GET /results/ HTTP/1.1" 200 11853
+INFO 2025-08-21 20:45:24,723 basehttp 2804 18408 "GET /media/charts/analysis_5_20250821_204523.png HTTP/1.1" 200 255382
+INFO 2025-08-21 20:45:35,719 basehttp 2804 2880 "GET / HTTP/1.1" 200 17103
+INFO 2025-08-21 20:45:37,224 basehttp 2804 2880 "GET /history/ HTTP/1.1" 200 12109
+INFO 2025-08-21 20:45:40,695 basehttp 2804 14928 "GET /history/5/ HTTP/1.1" 200 11930
+INFO 2025-08-21 20:45:40,730 basehttp 2804 14928 "GET /media/charts/analysis_5_20250821_204523.png HTTP/1.1" 304 0
+INFO 2025-08-21 20:45:45,644 basehttp 2804 14928 "GET /history/ HTTP/1.1" 200 12109
+INFO 2025-08-23 00:57:14,860 autoreload 28276 28068 Watching for file changes with StatReloader
+INFO 2025-08-23 00:57:23,872 basehttp 28276 6376 "GET / HTTP/1.1" 200 15025
+WARNING 2025-08-23 00:57:24,429 log 28276 28124 Not Found: /favicon.ico
+WARNING 2025-08-23 00:57:24,430 basehttp 28276 28124 "GET /favicon.ico HTTP/1.1" 404 5873
+INFO 2025-08-23 00:57:28,650 basehttp 28276 28124 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-08-23 00:57:41,720 basehttp 28276 21632 "GET /password-reset-simple/ HTTP/1.1" 200 5827
+INFO 2025-08-23 00:57:48,565 basehttp 28276 18016 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-08-23 00:58:12,448 basehttp 28276 17824 "POST /login/ HTTP/1.1" 302 0
+INFO 2025-08-23 00:58:12,498 basehttp 28276 17824 "GET / HTTP/1.1" 200 17430
+INFO 2025-08-23 01:00:27,666 autoreload 14220 17200 Watching for file changes with StatReloader
+INFO 2025-08-23 01:00:33,962 basehttp 14220 31256 "GET / HTTP/1.1" 200 17115
+INFO 2025-08-23 01:00:36,563 basehttp 14220 31256 "GET / HTTP/1.1" 200 17115
+INFO 2025-08-23 01:05:15,541 autoreload 23348 28828 Watching for file changes with StatReloader
+INFO 2025-08-23 01:05:20,995 basehttp 23348 16768 "GET / HTTP/1.1" 200 17115
+WARNING 2025-08-23 01:05:21,632 log 23348 30836 Not Found: /favicon.ico
+WARNING 2025-08-23 01:05:21,633 basehttp 23348 30836 "GET /favicon.ico HTTP/1.1" 404 5873
+INFO 2025-08-23 01:05:28,349 basehttp 23348 16684 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-08-23 01:05:28,689 basehttp 23348 16684 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 3708
+INFO 2025-08-23 01:05:29,293 basehttp 23348 11852 "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2808
+INFO 2025-08-23 01:05:29,294 basehttp 23348 15720 "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+INFO 2025-08-23 01:05:29,295 basehttp 23348 16684 "GET /static/admin/css/base.css HTTP/1.1" 200 22120
+INFO 2025-08-23 01:05:29,299 basehttp 23348 20200 "GET /static/admin/css/login.css HTTP/1.1" 200 951
+INFO 2025-08-23 01:05:29,306 basehttp 23348 11124 "GET /static/admin/css/responsive.css HTTP/1.1" 200 16565
+INFO 2025-08-23 01:05:29,362 basehttp 23348 11124 "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+INFO 2025-08-23 01:05:29,362 basehttp 23348 25828 "GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+INFO 2025-08-23 01:06:19,243 basehttp 23348 22912 "POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+INFO 2025-08-23 01:06:19,327 basehttp 23348 22912 "GET /admin/ HTTP/1.1" 200 7995
+INFO 2025-08-23 01:06:19,414 basehttp 23348 22912 "GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+INFO 2025-08-23 01:06:19,427 basehttp 23348 20064 "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+INFO 2025-08-23 01:06:19,427 basehttp 23348 32220 "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+INFO 2025-08-23 01:06:30,366 basehttp 23348 25604 "GET /admin/analyzer/predictionhistory/ HTTP/1.1" 200 23010
+INFO 2025-08-23 01:06:30,437 basehttp 23348 25604 "GET /static/admin/css/changelists.css HTTP/1.1" 200 6878
+INFO 2025-08-23 01:06:30,460 basehttp 23348 25048 "GET /static/admin/js/jquery.init.js HTTP/1.1" 200 347
+INFO 2025-08-23 01:06:30,496 basehttp 23348 23312 "GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 200 9777
+INFO 2025-08-23 01:06:30,499 basehttp 23348 19208 "GET /static/admin/js/core.js HTTP/1.1" 200 6208
+INFO 2025-08-23 01:06:30,504 basehttp 23348 14576 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 01:06:30,513 basehttp 23348 25604 "GET /static/admin/js/actions.js HTTP/1.1" 200 8076
+INFO 2025-08-23 01:06:30,521 basehttp 23348 25048 "GET /static/admin/js/urlify.js HTTP/1.1" 200 7887
+INFO 2025-08-23 01:06:30,523 basehttp 23348 14576 "GET /static/admin/img/search.svg HTTP/1.1" 200 458
+INFO 2025-08-23 01:06:30,536 basehttp 23348 23312 "GET /static/admin/js/prepopulate.js HTTP/1.1" 200 1531
+INFO 2025-08-23 01:06:30,541 basehttp 23348 25604 "GET /static/admin/css/widgets.css HTTP/1.1" 200 11991
+INFO 2025-08-23 01:06:30,568 basehttp 23348 21984 "GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 200 285314
+INFO 2025-08-23 01:06:30,652 basehttp 23348 19208 "GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 200 325171
+INFO 2025-08-23 01:06:30,911 basehttp 23348 21984 "GET /static/admin/js/filters.js HTTP/1.1" 200 978
+INFO 2025-08-23 01:06:31,003 basehttp 23348 19208 "GET /static/admin/img/tooltag-add.svg HTTP/1.1" 200 331
+INFO 2025-08-23 01:06:31,007 basehttp 23348 25604 "GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 200 581
+INFO 2025-08-23 01:06:31,009 basehttp 23348 21984 "GET /static/admin/img/sorting-icons.svg HTTP/1.1" 200 1097
+INFO 2025-08-23 01:06:31,094 basehttp 23348 21984 "GET /static/admin/js/calendar.js HTTP/1.1" 200 9141
+INFO 2025-08-23 01:06:31,095 basehttp 23348 25604 "GET /static/admin/js/admin/DateTimeShortcuts.js HTTP/1.1" 200 19319
+INFO 2025-08-23 01:06:31,125 basehttp 23348 25604 "GET /static/admin/img/icon-calendar.svg HTTP/1.1" 200 1086
+INFO 2025-08-23 01:06:33,310 basehttp 23348 25604 "GET /admin/analyzer/predictionhistory/ HTTP/1.1" 200 23010
+INFO 2025-08-23 01:06:33,375 basehttp 23348 25604 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 01:06:41,504 basehttp 23348 10512 "GET /admin/analyzer/predictionhistory/4/change/ HTTP/1.1" 200 17722
+INFO 2025-08-23 01:06:41,592 basehttp 23348 10512 "GET /static/admin/css/forms.css HTTP/1.1" 200 8525
+INFO 2025-08-23 01:06:41,596 basehttp 23348 14856 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 01:06:41,618 basehttp 23348 26360 "GET /static/admin/js/prepopulate_init.js HTTP/1.1" 200 586
+INFO 2025-08-23 01:06:41,639 basehttp 23348 14856 "GET /static/admin/js/change_form.js HTTP/1.1" 200 606
+INFO 2025-08-23 01:06:51,148 basehttp 23348 22500 "GET /admin/analyzer/startupanalysis/ HTTP/1.1" 200 28169
+INFO 2025-08-23 01:06:51,219 basehttp 23348 22500 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 01:07:09,343 basehttp 23348 18436 "GET /admin/auth/group/ HTTP/1.1" 200 9183
+INFO 2025-08-23 01:07:09,403 basehttp 23348 18436 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 01:07:11,853 basehttp 23348 18436 "GET /admin/auth/user/ HTTP/1.1" 200 14582
+INFO 2025-08-23 01:07:11,913 basehttp 23348 18436 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 01:07:11,922 basehttp 23348 13796 "GET /static/admin/img/icon-no.svg HTTP/1.1" 200 560
+INFO 2025-08-23 01:07:11,927 basehttp 23348 28016 "GET /static/admin/img/icon-yes.svg HTTP/1.1" 200 436
+INFO 2025-08-23 01:07:17,402 basehttp 23348 3928 "GET /admin/analyzer/startupanalysis/ HTTP/1.1" 200 28169
+INFO 2025-08-23 01:07:17,473 basehttp 23348 3928 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 01:07:19,387 basehttp 23348 3928 "GET /admin/auth/group/ HTTP/1.1" 200 9183
+INFO 2025-08-23 01:07:19,449 basehttp 23348 3928 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 08:42:31,437 autoreload 16304 10900 Watching for file changes with StatReloader
+INFO 2025-08-23 08:42:45,669 basehttp 16304 14384 "GET / HTTP/1.1" 200 15025
+WARNING 2025-08-23 08:42:46,244 log 16304 16760 Not Found: /favicon.ico
+WARNING 2025-08-23 08:42:46,245 basehttp 16304 16760 "GET /favicon.ico HTTP/1.1" 404 5873
+INFO 2025-08-23 08:43:21,798 basehttp 16304 7852 "GET / HTTP/1.1" 200 15025
+INFO 2025-08-23 08:43:28,308 basehttp 16304 19268 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-08-23 08:43:28,543 basehttp 16304 19268 "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4183
+INFO 2025-08-23 08:43:45,826 basehttp 16304 11944 "POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+INFO 2025-08-23 08:43:45,882 basehttp 16304 11944 "GET /admin/ HTTP/1.1" 200 7995
+INFO 2025-08-23 08:43:49,118 basehttp 16304 11944 "GET /admin/analyzer/predictionhistory/ HTTP/1.1" 200 23010
+INFO 2025-08-23 08:43:49,191 basehttp 16304 11944 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 09:08:06,863 basehttp 16304 24056 "GET / HTTP/1.1" 200 15131
+INFO 2025-08-23 11:05:42,984 basehttp 16304 27244 "GET /admin/auth/user/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:05:43,063 basehttp 16304 27244 "GET /admin/login/?next=/admin/auth/user/ HTTP/1.1" 200 4203
+INFO 2025-08-23 11:05:47,444 basehttp 16304 27244 "POST /admin/login/?next=/admin/auth/user/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:05:47,521 basehttp 16304 27244 "GET /admin/auth/user/ HTTP/1.1" 200 14582
+INFO 2025-08-23 11:05:47,599 basehttp 16304 27244 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 11:11:58,848 basehttp 16304 4108 "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:11:58,865 basehttp 16304 4108 "GET /login/ HTTP/1.1" 200 6232
+INFO 2025-08-23 11:12:00,448 basehttp 16304 4108 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-08-23 11:12:27,547 basehttp 16304 4108 - Broken pipe from ('127.0.0.1', 51741)
+INFO 2025-08-23 11:12:28,932 basehttp 16304 15572 "POST /login/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:12:28,968 basehttp 16304 15572 "GET / HTTP/1.1" 200 17430
+INFO 2025-08-23 11:13:26,387 basehttp 16304 15572 "POST / HTTP/1.1" 302 0
+INFO 2025-08-23 11:13:41,534 basehttp 16304 15572 "GET /analyze/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:13:41,574 basehttp 16304 15572 "GET /results/ HTTP/1.1" 200 11897
+INFO 2025-08-23 11:13:41,762 basehttp 16304 15572 "GET /media/charts/analysis_6_20250823_111340.png HTTP/1.1" 200 252780
+INFO 2025-08-23 11:14:09,996 basehttp 16304 6832 "GET /history/ HTTP/1.1" 200 14796
+INFO 2025-08-23 11:14:15,831 basehttp 16304 6832 "GET /history/4/ HTTP/1.1" 200 11953
+INFO 2025-08-23 11:14:15,882 basehttp 16304 6832 "GET /media/charts/analysis_4_20250821_192050.png HTTP/1.1" 304 0
+INFO 2025-08-23 11:14:21,604 basehttp 16304 6832 "GET / HTTP/1.1" 200 17115
+INFO 2025-08-23 11:14:51,463 basehttp 16304 6832 "GET /admin/analyzer/startupanalysis/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:14:51,496 basehttp 16304 6832 "GET /admin/login/?next=/admin/analyzer/startupanalysis/ HTTP/1.1" 200 3758
+INFO 2025-08-23 11:14:54,636 basehttp 16304 6832 "POST /admin/login/?next=/admin/analyzer/startupanalysis/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:14:54,686 basehttp 16304 6832 "GET /admin/analyzer/startupanalysis/ HTTP/1.1" 200 28894
+INFO 2025-08-23 11:14:54,745 basehttp 16304 6832 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2025-08-23 11:15:16,719 basehttp 16304 6832 "GET /history/ HTTP/1.1" 200 9387
+INFO 2025-08-23 11:15:20,604 basehttp 16304 6832 "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:15:20,617 basehttp 16304 6832 "GET /login/ HTTP/1.1" 200 6232
+INFO 2025-08-23 11:15:22,268 basehttp 16304 6832 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-08-23 11:15:41,662 basehttp 16304 26028 "POST /login/ HTTP/1.1" 302 0
+INFO 2025-08-23 11:15:41,698 basehttp 16304 26028 "GET / HTTP/1.1" 200 17430
+INFO 2025-08-23 11:15:45,282 basehttp 16304 26028 "GET /history/ HTTP/1.1" 200 14796
+INFO 2025-08-23 11:16:08,253 basehttp 16304 27636 "GET /history/?search=&industry=education&risk_level=&product_stage=&date_from=&date_to= HTTP/1.1" 200 12146
+INFO 2025-08-23 11:16:15,435 basehttp 16304 28504 "GET /history/ HTTP/1.1" 200 14796
+INFO 2025-08-23 11:16:24,201 basehttp 16304 27116 "GET / HTTP/1.1" 200 17115
+INFO 2025-08-23 11:16:48,213 basehttp 16304 27116 "GET / HTTP/1.1" 200 17115
+INFO 2025-08-23 11:54:56,449 basehttp 16304 17472 "GET / HTTP/1.1" 200 17323
+INFO 2025-09-07 17:41:38,921 autoreload 1520 27292 Watching for file changes with StatReloader
+INFO 2025-09-07 17:41:45,561 basehttp 1520 24004 "GET / HTTP/1.1" 200 15233
+WARNING 2025-09-07 17:41:47,525 log 1520 24004 Not Found: /favicon.ico
+WARNING 2025-09-07 17:41:47,526 basehttp 1520 24004 "GET /favicon.ico HTTP/1.1" 404 5873
+INFO 2025-09-07 17:43:30,043 basehttp 1520 24004 "GET /login/ HTTP/1.1" 200 5918
+INFO 2025-09-07 17:43:51,017 basehttp 1520 24004 "POST /login/ HTTP/1.1" 302 0
+INFO 2025-09-07 17:43:51,044 basehttp 1520 24004 "GET / HTTP/1.1" 200 17638
+INFO 2025-09-07 17:43:56,680 basehttp 1520 24004 "GET /history/ HTTP/1.1" 200 14796
+INFO 2025-09-07 17:44:05,293 basehttp 1520 24004 "GET /history/6/ HTTP/1.1" 200 11960
+INFO 2025-09-07 17:44:05,328 basehttp 1520 24004 "GET /media/charts/analysis_6_20250823_111340.png HTTP/1.1" 304 0
+INFO 2025-09-07 17:44:23,981 basehttp 1520 24004 "GET / HTTP/1.1" 200 17323
+INFO 2025-09-07 17:44:25,068 basehttp 1520 24004 "GET /history/ HTTP/1.1" 200 14796

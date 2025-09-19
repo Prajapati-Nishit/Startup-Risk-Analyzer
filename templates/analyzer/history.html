@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis History{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Header -->
+    <div class="col-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-history me-2 text-primary"></i>
+                    Analysis History
+                </h2>
+                <p class="text-muted mb-0">View and filter your previous startup analyses</p>
+            </div>
+            <a href="{% url 'analyzer:home' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i>New Analysis
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 bg-primary text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-2x mb-2"></i>
+                <h3 class="mb-1">{{ stats.total_count }}</h3>
+                <p class="mb-0">Total Analyses</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 bg-success text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-industry fa-2x mb-2"></i>
+                <h3 class="mb-1">{{ stats.industry_distribution|length }}</h3>
+                <p class="mb-0">Industries Covered</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-0 bg-info text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-calendar fa-2x mb-2"></i>
+                <h3 class="mb-1">{{ page_obj.paginator.count }}</h3>
+                <p class="mb-0">Filtered Results</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+                <h6 class="mb-0">
+                    <i class="fas fa-filter me-2"></i>
+                    Filters & Search
+                </h6>
+            </div>
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Search</label>
+                        <input type="text" name="search" class="form-control"
+                               placeholder="Company name..." value="{{ request.GET.search }}">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Industry</label>
+                        {{ filter_form.industry }}
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Risk Level</label>
+                        {{ filter_form.risk_level }}
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Product Stage</label>
+                        {{ filter_form.product_stage }}
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-label">From</label>
+                        {{ filter_form.date_from }}
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-label">To</label>
+                        {{ filter_form.date_to }}
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="row">
+    <div class="col-12">
+        {% if page_obj %}
+            {% for analysis in page_obj %}
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <h6 class="mb-1">{{ analysis.company_name }}</h6>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                {{ analysis.created_at|date:"M d, Y" }}
+                            </small>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="badge bg-secondary">{{ analysis.get_industry_type_display }}</span>
+                            <br>
+                            <small class="text-muted">{{ analysis.get_product_stage_display }}</small>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <div class="risk-indicator"
+                                 style="width: 60px; height: 60px; border-radius: 50%;
+                                        background: conic-gradient({{ analysis.get_risk_color }} {{ analysis.risk_percentage }}%, #e9ecef {{ analysis.risk_percentage }}%);
+                                        display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                <div style="width: 45px; height: 45px; border-radius: 50%; background: white;
+                                            display: flex; align-items: center; justify-content: center;">
+                                    <small style="color: {{ analysis.get_risk_color }}; font-weight: bold;">
+                                        {{ analysis.risk_percentage }}%
+                                    </small>
+                                </div>
+                            </div>
+                            <small class="text-muted d-block mt-1">Risk</small>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <span class="badge bg-{% if analysis.risk_level == 'low' %}success{% elif analysis.risk_level == 'medium' %}warning{% elif analysis.risk_level == 'high' %}danger{% else %}dark{% endif %} fs-6">
+                                {{ analysis.get_risk_level_display }}
+                            </span>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <div class="text-muted small">
+                                <div><strong>{{ analysis.funding_display }}</strong></div>
+                                <div>{{ analysis.team_size }} team members</div>
+                            </div>
+                        </div>
+                        <div class="col-md-1 text-end">
+                            <a href="{% url 'analyzer:analysis_detail' analysis.id %}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No analyses found</h5>
+                    <p class="text-muted">Try adjusting your filters or create a new analysis</p>
+                    <a href="{% url 'analyzer:home' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>Create New Analysis
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% with request.GET.urlencode as querystring %}
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{ querystring }}">Previous</a>
+                            </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                <li class="page-item"><a class="page-link" href="?page={{ num }}&{{ querystring }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}&{{ querystring }}">Next</a>
+                            </li>
+                        {% endif %}
+                    {% endwith %}
+                </ul>
+            </nav>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

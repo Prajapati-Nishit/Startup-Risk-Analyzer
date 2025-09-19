@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Startup Risk Analyzer - Predict Your Success{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Hero Section -->
+    <div class="col-12 mb-5">
+        <div class="text-center">
+            <h1 class="display-4 fw-bold text-gradient mb-3">
+                <i class="fas fa-rocket me-3"></i>
+                Startup Risk Analyzer
+            </h1>
+           <p class="lead text-muted mb-4 d-flex justify-content-center align-items-center">
+    AI-powered insights into your startup's success probability 🚀
+    <a href="https://www.responsiblebusiness.org/vap/about-vap/" 
+       target="_blank" 
+       class="btn btn-outline-secondary btn-sm ms-3 rounded-pill">
+       Learn More
+    </a>
+</p>
+            
+            {% if stats.total_analyses %}
+            <div class="row justify-content-center mb-4">
+                <div class="col-md-10">
+                    <div class="row g-4 text-center">
+                        <div class="col-md-4">
+                            <div class="card stat-card h-100 bg-light border-0 shadow-sm">
+                                <div class="card-body py-4">
+                                    <i class="fas fa-chart-pie fa-2x text-primary mb-2"></i>
+                                    <h2 class="fw-bold text-dark">{{ stats.total_analyses }}</h2>
+                                    <p class="mb-0 text-muted">Analyses Completed</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card stat-card h-100 bg-light border-0 shadow-sm">
+                                <div class="card-body py-4">
+                                    <i class="fas fa-shield-alt fa-2x text-success mb-2"></i>
+                                    <h2 class="fw-bold text-dark">
+                                        {% if stats.avg_risk_percent %}{{ stats.avg_risk_percent }}%{% else %}N/A{% endif %}
+                                    </h2>
+                                    <p class="mb-0 text-muted">Average Risk</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card stat-card h-100 bg-light border-0 shadow-sm">
+                                <div class="card-body py-4">
+                                    <i class="fas fa-calendar-check fa-2x text-info mb-2"></i>
+                                    <h2 class="fw-bold text-dark">{{ stats.recent_analyses }}</h2>
+                                    <p class="mb-0 text-muted">This Month</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Main Form -->
+    <div class="col-lg-9 mx-auto">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                <h3 class="mb-1">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Analyze Your Startup
+                </h3>
+                <p class="mb-0 small opacity-75">Fill in your startup details for a risk assessment</p>
+            </div>
+            
+            <div class="card-body p-5">
+                <form method="post" id="startupForm" class="row g-4">
+                    {% csrf_token %}
+                    
+                    <!-- Company Information Section -->
+                    <div class="col-12">
+                        <h5 class="section-title text-primary">
+                            <i class="fas fa-building me-2"></i>
+                            Company Information
+                        </h5>
+                        <hr>
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.company_name.label_tag }} <span class="text-danger">*</span>
+                        {{ form.company_name|add_class:"form-control form-control-lg" }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.industry_type.label_tag }} <span class="text-danger">*</span>
+                        {{ form.industry_type|add_class:"form-select form-select-lg" }}
+                    </div>
+
+                    <!-- Financial Information -->
+                    <div class="col-12 mt-3">
+                        <h5 class="section-title text-success">
+                            <!-- <i class="fas fa-dollar-sign me-2"></i> -->
+                            ₹ Financial Information
+                        </h5>
+                        <hr>
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.funding_amount.label_tag }} <span class="text-danger">*</span>
+                        {{ form.funding_amount|add_class:"form-control form-control-lg" }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.monthly_revenue.label_tag }}
+                        {{ form.monthly_revenue|add_class:"form-control form-control-lg" }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.burn_rate.label_tag }}
+                        {{ form.burn_rate|add_class:"form-control form-control-lg" }}
+                    </div>
+
+                    <!-- Team & Market -->
+                    <div class="col-12 mt-3">
+                        <h5 class="section-title text-info">
+                            <i class="fas fa-users me-2"></i>
+                            Team & Market
+                        </h5>
+                        <hr>
+                    </div>
+                    <div class="col-md-3">
+                        {{ form.team_size.label_tag }} <span class="text-danger">*</span>
+                        {{ form.team_size|add_class:"form-control form-control-lg" }}
+                    </div>
+                    <div class="col-md-3">
+                        {{ form.founder_experience.label_tag }} <span class="text-danger">*</span>
+                        {{ form.founder_experience|add_class:"form-control form-control-lg" }}
+                    </div>
+                    <div class="col-md-3">
+                        {{ form.market_size.label_tag }} <span class="text-danger">*</span>
+                        {{ form.market_size|add_class:"form-control form-control-lg" }}
+                    </div>
+                    <div class="col-md-3">
+                        {{ form.customer_count.label_tag }}
+                        {{ form.customer_count|add_class:"form-control form-control-lg" }}
+                    </div>
+
+                    <!-- Product Stage -->
+                    <div class="col-12 mt-3">
+                        <h5 class="section-title text-warning">
+                            <i class="fas fa-cogs me-2"></i>
+                            Product Development
+                        </h5>
+                        <hr>
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.product_stage.label_tag }} <span class="text-danger">*</span>
+                        {{ form.product_stage|add_class:"form-select form-select-lg" }}
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="col-12 text-center mt-4">
+                        <button type="submit" class="btn btn-lg btn-primary px-5 py-3 shadow-sm rounded-pill">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Analyze My Startup
+                        </button>
+                        <p class="small text-muted mt-2">⏳ Analysis takes 2-3 seconds</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card border-0 bg-light shadow-sm rounded-4">
+            <div class="card-body p-5">
+                <h4 class="text-center fw-bold mb-5">✨ How It Works</h4>
+                <div class="row text-center g-4">
+                    <div class="col-md-3">
+                        <i class="fas fa-edit fa-3x text-primary mb-3"></i>
+                        <h6>1. Input Data</h6>
+                        <p class="small text-muted">Provide your startup's key metrics</p>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-brain fa-3x text-success mb-3"></i>
+                        <h6>2. AI Analysis</h6>
+                        <p class="small text-muted">Our ML model evaluates patterns from startups</p>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-chart-bar fa-3x text-info mb-3"></i>
+                        <h6>3. Risk Assessment</h6>
+                        <p class="small text-muted">Get detailed probability insights</p>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-lightbulb fa-3x text-warning mb-3"></i>
+                        <h6>4. Recommendations</h6>
+                        <p class="small text-muted">Actionable strategies for success</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.text-gradient {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.stat-card {
+    border-radius: 1rem;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.section-title {
+    font-weight: 600;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('startupForm');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    form.addEventListener('submit', function() {
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing...';
+        submitBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}

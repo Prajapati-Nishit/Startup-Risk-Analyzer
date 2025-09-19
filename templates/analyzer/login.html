@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                <h5 class="mb-0"><i class="fas fa-sign-in-alt me-2"></i>Login</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Email or Username</label>
+                        {{ form.identifier }}
+                        {% if form.identifier.errors %}
+                            <div class="text-danger small">{{ form.identifier.errors|first }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="text-danger small">{{ form.password.errors|first }}</div>
+                        {% endif %}
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </button>
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="{% url 'analyzer:password_reset_simple' %}">Forgot password?</a>
+                        <span>
+                            Don't have an account?
+                            <a href="{% url 'analyzer:signup' %}">Sign up</a>
+                        </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    </div>
+{% endblock %}
+
+
