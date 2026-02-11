@@ -438,3 +438,5 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
+#   S t a r t u p - R i s k - A n a l y z e r  
+ 
