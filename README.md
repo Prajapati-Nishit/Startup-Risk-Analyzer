@@ -1,442 +1,375 @@
-# Startup Risk Analyzer
+# 🚀 Startup Risk Analyzer
 
-A Django-based web application that predicts the risk of startup failure or success using machine learning. The system uses linear regression and random forest models for prediction, Matplotlib for visualizations, and stores all startup inputs and results in a database.
+A **Django-based machine learning web application** that analyzes startup business data and predicts the potential risk of startup failure or success.
 
-## Features
-
-### 🚀 Core Functionality
-- **Risk Prediction**: AI-powered startup success/failure risk assessment
-- **Visual Analytics**: Interactive charts and risk visualizations
-- **Industry Benchmarking**: Compare against industry averages
-- **Personalized Recommendations**: Actionable insights based on analysis
-- **Historical Tracking**: View and filter past analyses
-
-### 🤖 Machine Learning
-- **Multiple Models**: Linear Regression and Random Forest algorithms
-- **Feature Engineering**: Advanced business metrics calculation
-- **Model Management**: Easy retraining and version control
-- **Performance Monitoring**: Track prediction accuracy over time
-
-### 💼 Business Intelligence
-- **Risk Categorization**: Low, Medium, High, Very High risk levels
-- **Success Probability**: Calculate likelihood of success
-- **Business Metrics**: Runway, burn rate, market penetration analysis
-- **Industry Insights**: Sector-specific risk patterns
-
-### 🎨 User Experience
-- **Responsive Design**: Mobile-friendly Bootstrap interface
-- **Interactive Forms**: Smart validation and user guidance
-- **Rich Visualizations**: Charts, progress bars, and risk indicators
-- **Admin Dashboard**: Comprehensive management interface
-
-## Technology Stack
-
-- **Backend**: Django 4.2, Python 3.8+
-- **Machine Learning**: scikit-learn, pandas, numpy
-- **Visualization**: Matplotlib, seaborn
-- **Frontend**: Bootstrap 5, HTML5, CSS3, JavaScript
-- **Database**: SQLite (development), PostgreSQL (production ready)
-- **Deployment**: Vercel, Heroku, or any Django-compatible platform
-
-## Quick Start
-
-### 1. Installation
-
-\`\`\`bash
-# Clone the repository
-git clone <repository-url>
-cd startup-risk-analyzer
-
-# Install dependencies
-pip install -r requirements.txt
-\`\`\`
-
-### 2. Setup
-
-\`\`\`bash
-# Run the setup script (recommended)
-python scripts/setup_project.py
-
-# Or manually:
-python manage.py makemigrations
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py train_model
-\`\`\`
-
-### 3. Run the Application
-
-\`\`\`bash
-# Start development server
-python manage.py runserver
-
-# Visit the application
-# Main app: http://127.0.0.1:8000/
-# Admin: http://127.0.0.1:8000/admin/
-\`\`\`
-
-### 4. Generate Sample Data (Optional)
-
-\`\`\`bash
-# Generate 20 sample analyses for testing
-python scripts/generate_sample_data.py 20
-\`\`\`
-
-## Project Structure
-
-\`\`\`
-startup_risk_analyzer/
-├── startup_risk_analyzer/          # Django project settings
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── analyzer/                       # Main Django app
-│   ├── models.py                   # Database models
-│   ├── views.py                    # View controllers
-│   ├── forms.py                    # Form definitions
-│   ├── admin.py                    # Admin interface
-│   ├── utils.py                    # Utility functions
-│   └── management/commands/        # Custom Django commands
-├── ml_model/                       # Machine learning components
-│   ├── train_model.py              # Model training script
-│   ├── predictor.py                # Prediction utilities
-│   └── startup_risk_model.pkl      # Trained model file
-├── templates/                      # HTML templates
-│   ├── base.html
-│   └── analyzer/
-├── scripts/                        # Setup and utility scripts
-├── media/                          # Generated charts and uploads
-└── requirements.txt
-\`\`\`
-
-## Usage Guide
-
-### 1. Analyzing a Startup
-
-1. **Navigate to Home Page**: Visit the main application URL
-2. **Fill Out Form**: Enter startup details including:
-   - Company information (name, industry)
-   - Financial data (funding, revenue, burn rate)
-   - Team details (size, experience)
-   - Product stage and market size
-3. **Submit Analysis**: Click "Analyze My Startup"
-4. **View Results**: Get comprehensive risk assessment with:
-   - Risk score and success probability
-   - Industry benchmarking
-   - Personalized recommendations
-   - Risk factor analysis
-   - Visual charts
-
-### 2. Viewing History
-
-- **Access History**: Click "History" in navigation
-- **Filter Results**: Use industry, risk level, date filters
-- **Search**: Find specific companies by name
-- **View Details**: Click on any analysis for detailed view
-
-### 3. Admin Interface
-
-- **Access Admin**: Visit `/admin/` URL
-- **Manage Data**: View, edit, export startup analyses
-- **Monitor Performance**: Track prediction history and model performance
-- **Bulk Operations**: Export to CSV, recalculate risks
-
-## API Endpoints
-
-### Main Views
-- `/` - Home page with analysis form
-- `/analyze/` - Process analysis (POST)
-- `/results/` - Display analysis results
-- `/history/` - Analysis history with filtering
-- `/admin/` - Django admin interface
-
-### AJAX Endpoints
-- `/quick-analysis/` - Quick risk assessment API
-
-## Machine Learning Details
-
-### Model Training
-The system uses synthetic data generation to train models:
-
-\`\`\`bash
-# Train new model
-python manage.py train_model --samples 5000
-
-# Check model status
-python manage.py model_status
-\`\`\`
-
-### Features Used
-- Funding amount and runway
-- Team size and founder experience
-- Industry type and market size
-- Product development stage
-- Revenue and customer metrics
-- Calculated business ratios
-
-### Model Performance
-- **Evaluation Metrics**: R², MSE, MAE
-- **Cross-validation**: Train/test split with performance tracking
-- **Feature Importance**: Identify key risk factors
-- **Model Comparison**: Automatic selection of best performer
-
-## Customization
-
-### Adding New Industries
-1. Update `INDUSTRY_CHOICES` in `models.py`
-2. Add industry-specific logic in `utils.py`
-3. Update training data generation
-
-### Modifying Risk Factors
-1. Edit risk calculation logic in `train_model.py`
-2. Update feature engineering in `predictor.py`
-3. Retrain model with new logic
-
-### Styling Changes
-1. Modify `templates/base.html` for global styles
-2. Update individual templates for specific pages
-3. Add custom CSS in static files
-
-## Deployment
-
-### Environment Variables
-\`\`\`bash
-SECRET_KEY=your-secret-key
-DEBUG=False
-DATABASE_URL=your-database-url
-ALLOWED_HOSTS=your-domain.com
-\`\`\`
-
-### Production Settings
-1. Set `DEBUG = False`
-2. Configure proper database (PostgreSQL recommended)
-3. Set up static file serving
-4. Configure email backend for notifications
-5. Set up proper logging
-
-### Deployment Platforms
-- **Vercel**: Use provided configuration
-- **Heroku**: Add Procfile and runtime.txt
-- **DigitalOcean**: Use App Platform or Droplets
-- **AWS**: EC2 with RDS database
-
-## Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support and questions:
-- Create an issue in the repository
-- Check the documentation
-- Review the code comments for implementation details
-
-## Roadmap
-
-### Upcoming Features
-- [ ] Real-time model retraining
-- [ ] Advanced visualization dashboard
-- [ ] API for external integrations
-- [ ] Mobile app companion
-- [ ] Multi-language support
-- [ ] Advanced export formats (PDF reports)
-- [ ] Integration with startup databases
-- [ ] Collaborative analysis features
+The system uses **Machine Learning models, business metrics, data visualization, and historical analysis** to provide startup founders and analysts with actionable insights.
 
 ---
 
-**Built with ❤️ using Django and Machine Learning**
-\`\`\`
+## 📌 Overview
 
-```python file="startup_risk_analyzer/settings.py"
-"""
-Django settings for startup_risk_analyzer project.
-"""
+Startup Risk Analyzer helps evaluate the potential success or failure of a startup based on important business factors such as:
 
-from pathlib import Path
-import os
+* Revenue and growth
+* Burn rate
+* Runway
+* Market penetration
+* Business performance
+* Industry-related metrics
+* Other startup-specific factors
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+The application processes the submitted information through trained machine learning models and presents the results through an interactive dashboard.
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-your-secret-key-here-change-in-production')
+---
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+## ✨ Features
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+### 🤖 Machine Learning
 
-# Application definition
-INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'analyzer',  # Our main app
-]
+* **Risk Prediction** – Predict startup success/failure risk.
+* **Multiple ML Models** – Uses:
 
-MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-]
+  * Linear Regression
+  * Random Forest
+* **Feature Engineering** – Processes business metrics into meaningful predictive features.
+* **Model Management** – Supports model training and updating.
+* **Performance Monitoring** – Track model prediction performance.
 
-ROOT_URLCONF = 'startup_risk_analyzer.urls'
+### 📊 Business Intelligence
 
-TEMPLATES = [
-    {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-                'django.template.context_processors.media',  # <CHANGE> Added media context processor
-            ],
-        },
-    },
-]
+* Risk categorization:
 
-WSGI_APPLICATION = 'startup_risk_analyzer.wsgi.application'
+  * 🟢 Low Risk
+  * 🟡 Medium Risk
+  * 🟠 High Risk
+  * 🔴 Very High Risk
+* Success probability estimation
+* Business performance analysis
+* Startup health indicators
+* Industry benchmarking
+* Personalized recommendations
 
-# Database
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+### 📈 Data Visualization
 
-# <CHANGE> Added database configuration for production
-if os.environ.get('DATABASE_URL'):
-    import dj_database_url
-    DATABASES['default'] = dj_database_url.parse(os.environ.get('DATABASE_URL'))
+* Interactive charts
+* Risk indicators
+* Progress bars
+* Startup performance visualization
+* Historical analysis charts
+* Industry comparison visualizations
 
-# Password validation
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
+### 🗂️ Historical Tracking
 
-# Internationalization
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE = 'UTC'
-USE_I18N = True
-USE_TZ = True
+* Store previous startup analyses
+* View historical predictions
+* Filter past analyses
+* Compare previous results
 
-# Static files (CSS, JavaScript, Images)
-STATIC_URL = '/static/'
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # <CHANGE> Added static root for production
+### 🎨 User Experience
 
-# Media files (for charts and uploads)
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+* Responsive Bootstrap interface
+* Mobile-friendly design
+* Interactive forms
+* Validation and user guidance
+* Easy-to-understand risk indicators
+* Admin dashboard
 
-# Default primary key field type
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+---
 
-# <CHANGE> Added caching configuration
-CACHES = {
-    'default': {
-        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        'LOCATION': 'startup-risk-analyzer-cache',
-        'TIMEOUT': 3600,  # 1 hour
-        'OPTIONS': {
-            'MAX_ENTRIES': 1000,
-        }
-    }
-}
+## 🛠️ Technology Stack
 
-# <CHANGE> Added logging configuration
-LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'formatters': {
-        'verbose': {
-            'format': '{levelname} {asctime} {module} {process:d} {thread:d} {message}',
-            'style': '{',
-        },
-        'simple': {
-            'format': '{levelname} {message}',
-            'style': '{',
-        },
-    },
-    'handlers': {
-        'file': {
-            'level': 'INFO',
-            'class': 'logging.FileHandler',
-            'filename': BASE_DIR / 'logs' / 'django.log',
-            'formatter': 'verbose',
-        },
-        'console': {
-            'level': 'INFO',
-            'class': 'logging.StreamHandler',
-            'formatter': 'simple',
-        },
-    },
-    'root': {
-        'handlers': ['console', 'file'],
-        'level': 'INFO',
-    },
-    'loggers': {
-        'django': {
-            'handlers': ['console', 'file'],
-            'level': 'INFO',
-            'propagate': False,
-        },
-        'analyzer': {
-            'handlers': ['console', 'file'],
-            'level': 'INFO',
-            'propagate': False,
-        },
-    },
-}
+| Category            | Technology                         |
+| ------------------- | ---------------------------------- |
+| Backend             | Python, Django                     |
+| Machine Learning    | Scikit-learn                       |
+| Data Processing     | Pandas, NumPy                      |
+| Visualization       | Matplotlib, Seaborn                |
+| Frontend            | HTML5, CSS3, JavaScript            |
+| UI Framework        | Bootstrap 5                        |
+| Database            | SQLite                             |
+| Production Database | PostgreSQL                         |
+| Deployment          | Vercel / Django-compatible hosting |
 
-# <CHANGE> Create logs directory if it doesn't exist
-os.makedirs(BASE_DIR / 'logs', exist_ok=True)
+---
 
-# <CHANGE> Session configuration
-SESSION_COOKIE_AGE = 3600  # 1 hour
-SESSION_SAVE_EVERY_REQUEST = True
+## 🏗️ Project Structure
 
-# <CHANGE> Security settings for production
-if not DEBUG:
-    SECURE_BROWSER_XSS_FILTER = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
-    X_FRAME_OPTIONS = 'DENY'
-    SECURE_HSTS_SECONDS = 31536000
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
-#   S t a r t u p - R i s k - A n a l y z e r  
- 
+```text
+startup-risk-analyzer/
+│
+├── startup_risk_analyzer/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── ...
+│
+├── templates/
+│   └── ...
+│
+├── ml_model/
+│   ├── train_model.py
+│   └── ...
+│
+├── media/
+│   └── charts/
+│
+├── logs/
+│   └── django.log
+│
+├── manage.py
+├── requirements.txt
+├── db.sqlite3
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Prajapati-Nishit/Startup-Risk-Analyzer.git
+cd Startup-Risk-Analyzer
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Windows CMD:**
+
+```cmd
+.venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 🗄️ Database Setup
+
+Run Django migrations:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+Create an admin user:
+
+```bash
+python manage.py createsuperuser
+```
+
+Follow the prompts to create your administrator account.
+
+---
+
+## 🤖 Train the Machine Learning Model
+
+The project includes a machine learning training script.
+
+Run:
+
+```bash
+python ml_model/train_model.py
+```
+
+The trained model can then be used by the Django application for startup risk prediction.
+
+> **Note:** The exact model input features depend on the implementation inside `train_model.py`.
+
+---
+
+## ▶️ Run the Application
+
+Start the Django development server:
+
+```bash
+python manage.py runserver
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:8000/
+```
+
+---
+
+## 🔄 How It Works
+
+```text
+              ┌─────────────────────┐
+              │   User Input        │
+              │ Startup Information │
+              └──────────┬──────────┘
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │ Django Application  │
+              │ Data Validation     │
+              └──────────┬──────────┘
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │ Feature Engineering │
+              └──────────┬──────────┘
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │ ML Prediction       │
+              │ Random Forest /     │
+              │ Linear Regression   │
+              └──────────┬──────────┘
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │ Risk Analysis       │
+              │ & Recommendations   │
+              └──────────┬──────────┘
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │ Charts & Dashboard  │
+              └─────────────────────┘
+```
+
+---
+
+## 📊 Risk Analysis
+
+The application converts the machine learning prediction into an understandable risk category.
+
+| Risk Level   | Meaning                               |
+| ------------ | ------------------------------------- |
+| 🟢 Low       | Relatively strong business indicators |
+| 🟡 Medium    | Some areas require attention          |
+| 🟠 High      | Significant business risks detected   |
+| 🔴 Very High | Critical risk indicators detected     |
+
+---
+
+## 🧠 Machine Learning Models
+
+### Linear Regression
+
+Used to estimate continuous business outcomes and establish a baseline prediction model.
+
+### Random Forest
+
+Used to capture complex relationships between startup features and risk-related outcomes.
+
+Random Forest can combine multiple decision trees to produce a more robust prediction than relying on a single tree.
+
+---
+
+## 📈 Visual Analytics
+
+The application generates charts to make predictions easier to understand.
+
+Examples include:
+
+* Risk analysis charts
+* Business metric comparisons
+* Industry benchmarking
+* Historical performance
+* Startup health indicators
+
+Generated chart files are stored under:
+
+```text
+media/charts/
+```
+
+---
+
+## 🔐 Admin Dashboard
+
+Django's administration system can be used to manage application data.
+
+Create an admin account:
+
+```bash
+python manage.py createsuperuser
+```
+
+Then access:
+
+```text
+http://127.0.0.1:8000/admin/
+```
+
+---
+
+## 🚀 Future Improvements
+
+* [ ] Add more advanced ML models
+* [ ] Improve prediction accuracy
+* [ ] Add XGBoost / Gradient Boosting
+* [ ] Add user authentication
+* [ ] Add startup comparison functionality
+* [ ] Add downloadable PDF reports
+* [ ] Add real-time analytics
+* [ ] Add industry-specific prediction models
+* [ ] Add cloud database support
+* [ ] Deploy production version
+* [ ] Add automated ML model retraining
+
+---
+
+## 👨‍💻 Author
+
+**Nishit Prajapati**
+
+GitHub: [Prajapati-Nishit](https://github.com/Prajapati-Nishit)
+
+---
+
+## ⭐ Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository
+2. Create a new branch
+
+```bash
+git checkout -b feature/new-feature
+```
+
+3. Make your changes
+4. Commit your changes
+
+```bash
+git add .
+git commit -m "Add new feature"
+```
+
+5. Push the branch
+
+```bash
+git push origin feature/new-feature
+```
+
+6. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is intended for educational and portfolio purposes.
